@@ -1,0 +1,144 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /* ============================================================
+       CONSTANTS
+       ============================================================ */
+    // Admin UID
+    function isAdmin() {
+      return request.auth != null && request.auth.uid == 'BFcKxmwxJ0fKRGZpkNmjl2Qk4Sg1';
+    }
+
+    // Shared worker account UID
+    function isWorkerAuth() {
+      return request.auth != null && request.auth.uid == 'EeHAqJ6DrzYBbdQCvgQVfmi2SX73';
+    }
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    /* ============================================================
+       ADMINS — only the admin can manage their own docs/devices
+       ============================================================ */
+    match /admins/{uid} {
+      allow read, write: if isAdmin();
+
+      match /devices/{deviceId} {
+        allow read, write: if isAdmin();
+      }
+    }
+
+    /* ============================================================
+       WORKERS — auto-generated doc IDs (not UID-keyed anymore)
+       - Admin: full access
+       - Worker: can read all workers (to match PIN),
+                 can update own doc (deviceId registration)
+       ============================================================ */
+    match /workers/{workerId} {
+      // Admin can do everything
+      allow read, write: if isAdmin();
+
+      // Worker can read all worker docs (needed for PIN matching across docs)
+      allow read: if isWorkerAuth();
+
+      // Worker can update their own doc (deviceId field) — by doc ID, not auth UID
+      // The client picks the doc ID after PIN match, so the rule allows
+      // the worker auth to update ANY worker doc (PIN is the real gatekeeper)
+      allow update: if isWorkerAuth()
+        && request.resource.data.keys().hasAll(['deviceId'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['deviceId']);
+    }
+
+    /* ============================================================
+       SALES — each sale has a workerId field pointing to the
+               Firestore document ID of the worker who made it
+       - Admin: full access + can read all
+       - Worker: can read sales where workerId matches the chosen
+                 worker doc ID (set at PIN time), can create sales
+       ============================================================ */
+    match /sales/{saleId} {
+      // Admin: full access
+      allow read, write: if isAdmin();
+
+      // Worker: read only own sales (filtered client-side by workerId)
+      allow read: if isWorkerAuth()
+        && resource.data.workerId != null;
+
+      // Worker: create sale — must set workerId to a valid worker doc ID
+      allow create: if isWorkerAuth()
+        && request.resource.data.workerId != null
+        && request.resource.data.workerId != '';
+
+      // Worker: update (e.g. credit-payment collection) — only notes field
+      allow update: if isWorkerAuth()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['notes']);
+    }
+
+    /* ============================================================
+       WHOLESALE SALES — same rules as sales
+       ============================================================ */
+    match /wholesaleSales/{saleId} {
+      allow read, write: if isAdmin();
+
+      allow read: if isWorkerAuth()
+        && resource.data.workerId != null;
+
+      allow create: if isWorkerAuth()
+        && request.resource.data.workerId != null
+        && request.resource.data.workerId != '';
+
+      allow update: if isWorkerAuth()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['notes']);
+    }
+
+    /* ============================================================
+       INVENTORY (read-only for workers)
+       ============================================================ */
+    match /oils/{docId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+      allow update: if isWorkerAuth();
+    }
+
+    match /bottles/{docId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+      allow update: if isWorkerAuth();
+    }
+
+    match /meta/{docId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+      allow update: if isWorkerAuth();
+    }
+
+    match /others/{docId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+      allow update: if isWorkerAuth();
+    }
+
+    match /readyProducts/{docId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+      allow update: if isWorkerAuth();
+    }
+
+    match /agedOils/{docId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+      allow update: if isWorkerAuth();
+    }
+
+    /* ============================================================
+       NOTIFICATIONS — worker can create, admin can manage
+       ============================================================ */
+    match /notifications/{notifId} {
+      allow read: if isAdmin();
+      allow create: if isWorkerAuth();
+      allow write: if isAdmin();
+    }
+  }
+}

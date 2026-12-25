@@ -1,0 +1,3960 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <title>رشة برفان | نسخة العامل</title>
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0b0c;
+      --bg-elev: #151517;
+      --bg-card: #1b1b1e;
+      --red: #e30613;
+      --red-dark: #a80410;
+      --cream: #f4efe6;
+      --white: #ffffff;
+      --muted: #8a8a90;
+      --line: #2a2a2e;
+      --ok: #2fbf71;
+      --warn: #e30613;
+      --radius: 16px;
+      --font-head: 'Tajawal', 'Segoe UI', sans-serif;
+      --font-body: 'Tajawal', 'Segoe UI', sans-serif;
+      --topbar-grad-1: #111112;
+      --topbar-grad-2: #0b0b0c;
+      --oil-ic-bg: #241012;
+      --oil-ic-bd: #3a1418;
+      --shadow-primary: 0 4px 10px rgb(227, 6, 19);
+      --base-font-size: 15px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f3efe6;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --red: #c8041a;
+      --red-dark: #9c0313;
+      --cream: #221f1a;
+      --white: #ffffff;
+      --muted: #77726a;
+      --line: #e4ddce;
+      --ok: #1f9d5c;
+      --warn: #c8041a;
+      --topbar-grad-1: #ffffff;
+      --topbar-grad-2: #f3efe6;
+      --oil-ic-bg: #f7e6e4;
+      --oil-ic-bd: #e9c9c6;
+      --shadow-primary: 0 4px 10px rgb(200, 4, 26);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: var(--font-body);
+      font-size: var(--base-font-size);
+      overscroll-behavior: none;
+      -webkit-font-smoothing: antialiased;
+      transition: background .2s ease, color .2s ease;
+    }
+
+    svg.ic {
+      width: 1em;
+      height: 1em;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vertical-align: -2px;
+    }
+
+    #app {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding-bottom: 96px;
+      position: relative;
+    }
+
+    /* ===== Top bar ===== */
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 18px 14px 18px;
+      background: linear-gradient(180deg, var(--topbar-grad-1) 0%, var(--topbar-grad-2) 100%);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .topbar img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #fff;
+      object-fit: cover;
+      border: 2px solid var(--red);
+    }
+
+    .topbar .brand-txt {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar .brand-txt b {
+      font-size: 16px;
+      letter-spacing: .5px;
+    }
+
+    .topbar .brand-txt span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .topbar .spacer {
+      flex: 1;
+    }
+
+    .icon-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      color: var(--cream);
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    /* ===== Screens ===== */
+    .screen {
+      display: none;
+      padding: 16px;
+      animation: fadeIn .25s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1.page-title {
+      font-size: 20px;
+      margin: 4px 0 16px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h1.page-title small {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    /* ===== Alert banner ===== */
+    .alert-banner {
+      background: linear-gradient(90deg, var(--red) 0%, var(--red-dark) 100%);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      box-shadow: var(--shadow-primary);
+      color: #fff;
+    }
+
+    .alert-banner .a-ic {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .alert-banner b {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .alert-banner .a-list {
+      font-size: 12.5px;
+      opacity: .95;
+      line-height: 1.9;
+    }
+
+    /* ===== Cards / stats ===== */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      inset-inline-start: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--red);
+    }
+
+    .stat-card .s-label {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .stat-card .s-value {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .stat-card .s-value small {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .stat-card.wide {
+      grid-column: 1/3;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 12px 0 12px 0;
+    }
+
+    .section-head h2 {
+      font-size: 15px;
+      margin: 0;
+      color: var(--cream);
+    }
+
+    .section-head span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .sale-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sale-row .s-ic {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--oil-ic-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      border: 1px solid var(--oil-ic-bd);
+      color: var(--red);
+    }
+
+    .sale-row .s-mid {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .sale-row .s-mid b {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sale-row .s-mid span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .sale-row .s-price {
+      text-align: left;
+      flex-shrink: 0;
+    }
+
+    .sale-row .s-price b {
+      display: block;
+      font-size: 14px;
+      color: var(--ok);
+    }
+
+    .sale-row .s-price span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+    }
+
+    .empty-state .e-ic {
+      font-size: 34px;
+      margin-bottom: 10px;
+      opacity: .7;
+    }
+
+    .empty-state p {
+      font-size: 13px;
+      margin: 0;
+    }
+
+    /* ===== Oil card ===== */
+    .oil-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .oil-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .oil-top b {
+      font-size: 15px;
+    }
+
+    .oil-top .oil-price {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .oil-bar-track {
+      height: 8px;
+      background: var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .oil-bar-fill {
+      height: 100%;
+      border-radius: 6px;
+      background: linear-gradient(90deg, var(--ok), #54d68f);
+    }
+
+    .oil-bar-fill.low {
+      background: linear-gradient(90deg, var(--red), #ff5b63);
+    }
+
+    .oil-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .oil-meta .low-tag {
+      color: var(--red);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .oil-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .mini-btn {
+      flex: 1;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      color: var(--cream);
+      padding: 8px;
+      border-radius: 10px;
+      font-size: 13px;
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .mini-btn.danger {
+      color: var(--red);
+      border-color: var(--oil-ic-bd);
+    }
+
+    /* ===== Buttons ===== */
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+      text-align: center;
+      padding: 14px;
+      border-radius: 14px;
+      border: none;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: #fff;
+      box-shadow: var(--shadow-primary);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--cream);
+    }
+
+    .btn-accent {
+      background: var(--ok);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 10px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    .fab {
+      position: fixed;
+      bottom: 88px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 488px;
+      width: calc(100% - 32px);
+      z-index: 25;
+    }
+
+    .sticky-add-btn {
+      position: sticky;
+      bottom: 88px;
+      z-index: 5;
+      background: var(--red);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13.5px;
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      margin-top: 14px;
+      box-shadow: var(--shadow-primary);
+    }
+
+    /* ===== Forms ===== */
+    .field {
+      margin-bottom: 14px;
+      margin-top: 8px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      color: var(--cream);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--red);
+    }
+
+    textarea {
+      touch-action: manipulation;
+    }
+
+    .row2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* ===== Password field with show/hide eye ===== */
+
+
+
+
+    /* ===== Oil-in-bottle rows ===== */
+    .oil-pick-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 8px;
+    }
+
+    .oil-pick-row .opr-name {
+      flex: 1.4;
+      font-size: 13.5px;
+    }
+
+    .oil-pick-row .opr-name small {
+      display: block;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    .gram-input-wrap {
+      position: relative;
+      flex: .9;
+      display: flex;
+      align-items: center;
+    }
+
+    .gram-input-wrap input {
+      width: 100%;
+      text-align: start;
+      background: var(--bg-card);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 10px 11px 10px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--red);
+      font-family: inherit;
+      transition: border-color .2s ease, box-shadow .2s ease;
+      -moz-appearance: textfield;
+      appearance: none;
+    }
+
+    .gram-input-wrap input::-webkit-inner-spin-button,
+    .gram-input-wrap input::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    input[type="number"] {
+      -moz-appearance: textfield;
+      appearance: none;
+    }
+
+    #nb-qty,
+    #nb-ownBottleCount,
+    #nb-creditPaid,
+    #nb-price {
+      -moz-appearance: textfield;
+      appearance: none;
+    }
+
+    .gram-input-wrap input:focus {
+      outline: none;
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(227, 6, 19, .15);
+    }
+
+    .gram-input-wrap input::placeholder {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .gram-input-wrap .gram-suffix {
+      position: absolute;
+      inset-inline-end: 10px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    .oil-pick-row .rm {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--oil-ic-bg);
+      color: var(--red);
+      border: 1px solid var(--oil-ic-bd);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .oil-pick-row.alcohol-row {
+      opacity: .9;
+      border-style: dashed;
+    }
+
+    .add-oil-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px;
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+
+    /* ===== Search / autocomplete ===== */
+    .search-wrap {
+      position: relative;
+    }
+
+    .search-suggest {
+      position: absolute;
+      top: calc(100% + 4px);
+      right: 0;
+      left: 0;
+      z-index: 20;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      max-height: 220px;
+      overflow-y: auto;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, .25);
+    }
+
+    .search-suggest .sg-item {
+      padding: 11px 14px;
+      font-size: 13.5px;
+      cursor: pointer;
+      border-bottom: 1px solid var(--line);
+      touch-action: manipulation;
+    }
+
+    .search-suggest .sg-item:last-child {
+      border-bottom: none;
+    }
+
+    .search-suggest .sg-item:hover,
+    .search-suggest .sg-item.hi {
+      background: var(--bg-card);
+    }
+
+    .search-suggest .sg-empty {
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .summary-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 14px 0;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      padding: 5px 0;
+      color: var(--muted);
+    }
+
+    .summary-line b {
+      color: var(--cream);
+      font-weight: 600;
+    }
+
+    .summary-line.total {
+      border-top: 1px solid var(--line);
+      margin-top: 6px;
+      padding-top: 10px;
+      font-size: 15px;
+    }
+
+    .summary-line.total b {
+      color: var(--ok);
+      font-size: 17px;
+    }
+
+    /* ===== Size / type pickers ===== */
+    .size-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .size-pill {
+      text-align: center;
+      padding: 10px 4px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      font-size: 13px;
+      cursor: pointer;
+      color: var(--cream);
+    }
+
+    .size-pill.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .type-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .type-pill {
+      flex: 1;
+      text-align: center;
+      padding: 12px 6px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      font-size: 13px;
+      cursor: pointer;
+      color: var(--cream);
+    }
+
+    .type-pill small {
+      display: block;
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-top: 3px;
+    }
+
+    .type-pill.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    .type-pill.active small {
+      color: rgba(255, 255, 255, .85);
+    }
+
+    .type-pill.disabled {
+      opacity: .4;
+      pointer-events: none;
+    }
+
+    /* ===== Inventory ===== */
+    .inv-size-block {
+      margin-bottom: 18px;
+    }
+
+    .inv-size-block .inv-size-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .inv-type-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .inv-type-card .it-ic {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--oil-ic-bg);
+      color: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid var(--oil-ic-bd);
+    }
+
+    .inv-type-card .it-mid {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .inv-type-card .it-mid b {
+      font-size: 13.5px;
+      display: block;
+    }
+
+    .inv-type-card .it-mid span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .inv-type-card .it-right {
+      text-align: left;
+    }
+
+    .inv-type-card .it-right b {
+      display: block;
+      font-size: 13px;
+    }
+
+    .inv-type-card .it-right span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .inv-type-card.low {
+      border-color: var(--red);
+    }
+
+    /* ===== Invoices (month/day lists) ===== */
+    .invoice-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .invoice-row .ir-left b {
+      display: block;
+      font-size: 14.5px;
+    }
+
+    .invoice-row .ir-left span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .invoice-row .ir-right {
+      text-align: left;
+    }
+
+    .invoice-row .ir-right b {
+      display: block;
+      font-size: 14px;
+      color: var(--ok);
+    }
+
+    .invoice-row .ir-right span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .invoice-row .ir-arrow {
+      color: var(--muted);
+      margin-inline-end: 14px;
+    }
+
+    .invoice-row .ir-print {
+      color: var(--muted);
+      font-size: 18px;
+      cursor: pointer;
+      padding: 6px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .15s, color .15s;
+    }
+
+    .invoice-row .ir-print:hover {
+      background: var(--bg-card);
+      color: var(--cream);
+    }
+
+    .sale-detail-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .sale-detail-card .sd-head {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .sale-detail-card .sd-head b {
+      font-size: 14px;
+    }
+
+    .sale-detail-card .sd-oils {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.9;
+      margin-bottom: 6px;
+    }
+
+    .sale-detail-card .sd-foot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      border-top: 1px solid var(--line);
+      padding-top: 8px;
+    }
+
+    .sale-detail-card .sd-foot b {
+      color: var(--cream);
+    }
+
+    /* ===== Bottom nav ===== */
+    .bottomnav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--bg-elev);
+      border-top: 1px solid var(--line);
+      display: flex;
+      z-index: 40;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .bottomnav .nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 9px 2px 8px 2px;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 11px;
+      touch-action: manipulation;
+    }
+
+    .bottomnav .nav-item .n-ic {
+      font-size: 19px;
+      display: flex;
+    }
+
+    .bottomnav .nav-item.active {
+      color: var(--red);
+    }
+
+    .page-title .back-title-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      color: var(--cream);
+      font-size: 16px;
+      touch-action: manipulation;
+    }
+
+    /* ===== Modal ===== */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .6);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-bg.show {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-elev);
+      width: 100%;
+      max-width: 520px;
+      border-radius: 20px;
+      padding: 20px;
+      max-height: 85vh;
+      overflow-y: auto;
+      animation: popIn .2s ease;
+    }
+
+    @keyframes popIn {
+      from {
+        transform: scale(.95);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .modal h3 {
+      margin: 0 0 16px 0;
+      font-size: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal h3 .close {
+      color: var(--muted);
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 100px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      color: var(--cream);
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 13px;
+      z-index: 200;
+      opacity: 0;
+      transition: opacity .3s;
+      pointer-events: none;
+      max-width: 90%;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    /* ===== PWA Install Banner ===== */
+    .install-banner {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 90;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 14px;
+      padding-top: calc(10px + env(safe-area-inset-top));
+      display: none;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .25);
+      transform: translateY(-100%);
+      transition: transform .3s ease;
+    }
+
+    .install-banner.show {
+      display: flex;
+      transform: translateY(0);
+    }
+
+    .install-banner .ib-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .install-banner .ib-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .install-banner .ib-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .install-banner .ib-text b {
+      display: block;
+      font-size: 13.5px;
+      color: var(--cream);
+    }
+
+    .install-banner .ib-text span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.5;
+    }
+
+    .install-banner .ib-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .install-banner button.ib-install {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .install-banner button.ib-close {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      padding: 4px;
+    }
+
+    .history-day-label {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 16px 0 8px 0;
+    }
+
+    .settings-list .card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .settings-list .card span.lbl {
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .settings-list .card .arrow {
+      color: var(--muted);
+      display: flex;
+    }
+
+    ::-webkit-scrollbar {
+      width: 0;
+      height: 0;
+    }
+
+    .conn-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-inline-end: 4px;
+    }
+
+    .conn-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--muted);
+      flex-shrink: 0;
+      transition: background .3s;
+    }
+
+    .conn-dot.online {
+      background: var(--ok);
+      box-shadow: 0 0 6px rgba(47, 191, 113, .7);
+    }
+
+    .conn-dot.offline {
+      background: var(--red);
+      box-shadow: 0 0 6px rgba(227, 6, 19, .6);
+    }
+
+
+    .setup-steps {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 2;
+      margin-bottom: 16px;
+    }
+
+    .setup-steps b {
+      color: var(--cream);
+    }
+
+    .pw-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .pw-wrap input {
+      width: 100%;
+      padding-inline-start: 40px;
+      padding-inline-end: 0;
+    }
+
+    .pw-eye {
+      position: absolute;
+      left: 12px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      touch-action: manipulation;
+    }
+
+    .pw-eye svg {
+      width: 19px;
+      height: 19px;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app">
+
+    <div class="topbar">
+      <img src="icon-192.png" alt="logo">
+      <div class="brand-txt">
+        <b>رشـة بـرفـان</b>
+        <span>للعود والبخور — تطبيق العامل</span>
+      </div>
+      <div class="spacer"></div>
+      <div class="conn-wrap">
+        <div class="conn-dot" id="connDot"></div><span id="connLbl">جاري الاتصال</span>
+      </div>
+      <div class="icon-btn" id="themeToggleBtn" onclick="toggleTheme()"></div>
+      <div class="icon-btn" onclick="goScreen('settings')" data-ic="settings"></div>
+    </div>
+
+    <!-- ===================== DASHBOARD ===================== -->
+    <div class="screen active" id="screen-dashboard">
+      <h1 class="page-title">أهلاً بيك <small id="todayDateLbl"></small></h1>
+
+      <div id="alertsWrap"></div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="s-label">إيراد النهارده</div>
+          <div class="s-value" id="statTodayRevenue">0 <small>ج.م</small></div>
+        </div>
+        <div class="stat-card">
+          <div class="s-label">مبيعات النهارده</div>
+          <div class="s-value" id="statTodayCount">0 <small>زجاجة</small></div>
+        </div>
+        <div class="stat-card wide">
+          <div class="s-label">كمية جرامات الزيت المستخدمة النهارده</div>
+          <div class="s-value" id="statTodayOilGrams">0 <small>جم</small></div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>مبيعات النهارده</h2>
+        <span id="todaySalesCountLbl"></span>
+      </div>
+      <div id="todaySalesList"></div>
+    </div>
+
+
+    <!-- ===================== NEW BOTTLE ===================== -->
+    <div class="screen" id="screen-newbottle">
+      <h1 class="page-title"><span class="back-title-btn" data-ic="back" onclick="goBack()"></span><span
+          data-ic="sparkle"></span> زجاجة جديدة</h1>
+
+      <div class="field" style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary btn-sm" id="nbTabBtn-bottle" style="flex:1; min-width:110px;"
+          onclick="switchNewBottleTab('bottle')"><span data-ic="sparkle"></span>تركيب</button>
+        <button type="button" class="btn btn-outline btn-sm" id="nbTabBtn-readyproduct" style="flex:1; min-width:110px;"
+          onclick="switchNewBottleTab('readyproduct')"><span data-ic="box"></span> بيع منتج جاهز</button>
+        <button type="button" class="btn btn-outline btn-sm" id="nbTabBtn-other" style="flex:1; min-width:90px;"
+          onclick="switchNewBottleTab('other')"><span data-ic="box"></span> أخرى</button>
+      </div>
+
+      <div id="nb-bottleTab">
+        <input type="hidden" id="nb-name" value="">
+
+        <div style="display:flex; gap:12px; align-items:flex-start;">
+          <div style="flex:1; min-width:0;">
+            <div class="section-head">
+              <h2 id="oilsSectionTitle">الزيوت المستخدمة</h2>
+              <span></span>
+            </div>
+            <div class="field search-wrap">
+              <label id="oilSearchLabel">ابحث عن اسم الزيت وأضفه</label>
+              <input type="text" id="oilSearchInput" placeholder="اكتب اسم الزيت..." autocomplete="off"
+                oninput="renderOilSearchSuggest()" onfocus="renderOilSearchSuggest()">
+              <div class="search-suggest" id="oilSearchSuggest" style="display:none;"></div>
+            </div>
+            <div id="oilPickRows"></div>
+          </div>
+
+          <div id="agedOilsSection" style="display:none; flex:1; min-width:0;">
+            <div class="section-head">
+              <h2>زيوت معتقة</h2><span></span>
+            </div>
+            <div class="field search-wrap">
+              <label>ابحث عن تعتيقة وأضفها</label>
+              <input type="text" id="agedOilSearchInput" placeholder="اكتب اسم التعتيقة..." autocomplete="off"
+                oninput="renderAgedOilSearchSuggest()" onfocus="renderAgedOilSearchSuggest()">
+              <div class="search-suggest" id="agedOilSearchSuggest" style="display:none;"></div>
+            </div>
+            <div id="agedOilPickRows"></div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h2>حجم الزجاجة</h2><span></span>
+        </div>
+        <div class="size-grid" id="sizeGrid"></div>
+
+        <div id="typeSection" style="display:none;">
+          <div class="section-head">
+            <h2>نوع الزجاجة</h2><span></span>
+          </div>
+          <div class="type-row" id="typeRow"></div>
+        </div>
+
+        <div class="summary-box" id="alcoholAutoBox" style="display:none;">
+          <div class="summary-line"><span data-ic="drop-sm" id="nb-usedOilLabel">كمية الزيت المستخدم</span><b
+              id="nb-usedOilQty">0 جم</b></div>
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-line" style="display:none;"><span>تكلفة الزيوت (للزجاجة الواحدة)</span><b
+              id="nb-oilsCost">0 ج.م</b></div>
+          <div class="summary-line" style="display:none;"><span>تكلفة الزجاجة (الواحدة)</span><b id="nb-bottleCost">0
+              ج.م</b></div>
+          <div class="summary-line"><span>عدد الزجاجات</span><b id="nb-qtyShow">١</b></div>
+          <div class="summary-line" style="display:none;"><span>إجمالي التكلفة</span><b id="nb-cost">0 ج.م</b></div>
+          <div class="summary-line"><span>إجمالي سعر البيع</span><b id="nb-priceShow">0 ج.م</b></div>
+          <div class="summary-line total" style="display:none;"><span>الربح</span><b id="nb-profit">0 ج.م</b></div>
+        </div>
+
+        <div style="display:flex; gap:10px; align-items:flex-start; margin-top:14px; margin-bottom:14px;">
+          <div class="field" style="flex:1; min-width:0; margin-bottom:0; margin-top:0;">
+            <label id="nbPriceLabel">سعر البيع (ج.م)</label>
+            <input type="number" id="nb-price" placeholder="مثال: ١٥٠" inputmode="decimal" step="any">
+          </div>
+          <div class="field" id="creditPaidWrap"
+            style="display:none; flex:1; min-width:0; margin-bottom:0; margin-top:0;">
+            <label>المبلغ المدفوع الآن (ج.م)</label>
+            <input type="number" id="nb-creditPaid" placeholder="0" inputmode="decimal" step="any"
+              oninput="updateCreditSummary()">
+            <div style="font-size:12px; color:var(--muted); margin-top:4px;">المتبقي: <b id="nb-creditRemaining">0</b>
+              ج.م</div>
+          </div>
+          <div class="field" style="flex:1; min-width:0; margin-bottom:0; margin-top:0;">
+            <label>ملاحظات (اختياري)</label>
+            <textarea id="nb-notes" rows="1" placeholder="مثال: زبون عائد..."
+              style="width:100%; background:var(--bg-card); border:1px solid var(--line); color:var(--cream); border-radius:12px; padding:10px 14px; font-size:13px; resize:vertical; font-family:inherit; height:44px; box-sizing:border-box;"></textarea>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; align-items:flex-end;">
+          <div class="field" style="flex:1; min-width:0; margin-bottom:0;">
+            <label>عدد الزجاجات</label>
+            <input type="number" id="nb-qty" value="1" min="1" step="1" inputmode="numeric">
+          </div>
+
+          <div class="field" id="ownBottleCountWrap" style="display:none; flex:1; min-width:0; margin-bottom:0;">
+            <label>الزبون معاه كام زجاجة من الـ <span id="ownBottleQtyLbl">١</span> اللى طلبها؟</label>
+            <input type="number" id="nb-ownBottleCount" value="1" min="0" step="1" inputmode="numeric"
+              oninput="updateBottleSummary()">
+          </div>
+        </div>
+
+        <div class="field" id="nbBoughtTypeWrap" style="display:none; margin-top:10px;">
+          <label>عايز الزجاجات اللى هتتباع دول عادية ولا شكل؟</label>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-sm" id="nbBoughtType-normal" onclick="pickBoughtBottleType('عادية')"
+              style="flex:1;">عادية</button>
+            <button type="button" class="btn btn-sm" id="nbBoughtType-shape" onclick="pickBoughtBottleType('شكل')"
+              style="flex:1;">شكل</button>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; padding:10px 0;">
+          <div id="nbWholesaleWrap" style="display:none; flex:1; min-width:0;">
+            <button type="button" class="btn btn-outline" id="nbWholesaleBtn" onclick="toggleWholesaleMode()"
+              style="width:100%;"><span data-ic="cart"></span> بيع بالجملة</button>
+          </div>
+          <div style="flex:1; min-width:0;">
+            <button type="button" class="btn btn-outline" id="creditToggleBtn" onclick="toggleCreditMode()"
+              style="width:100%;"><span data-ic="receipt"></span> آجل</button>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="saveNewBottle()"><span data-ic="check"></span> تأكيد البيع وحفظ
+          الزجاجة</button>
+      </div>
+
+      <div id="nb-otherTab" style="display:none;">
+        <div class="field search-wrap">
+          <label>ابحث عن اسم المنتج</label>
+          <input type="text" id="otherSearchInput" placeholder="اكتب اسم المنتج..." autocomplete="off"
+            oninput="renderOtherSearchSuggest()" onfocus="renderOtherSearchSuggest()">
+          <div class="search-suggest" id="otherSearchSuggest" style="display:none;"></div>
+        </div>
+        <div id="otherPickWrap"></div>
+
+        <div class="field" id="otherQtyWrap" style="display:none;">
+          <label>الكمية</label>
+          <input type="number" id="nbo-qty" value="1" min="1" step="1" inputmode="numeric"
+            oninput="updateOtherSaleSummary()">
+        </div>
+
+        <div class="field" id="otherPriceWrap" style="display:none;">
+          <label>سعر بيع الوحدة (ج.م)</label>
+          <input type="number" id="nbo-price" inputmode="decimal" step="any" oninput="updateOtherSaleSummary()">
+        </div>
+
+        <div class="summary-box" id="otherSummaryBox" style="display:none;">
+          <div class="summary-line total"><span>إجمالي سعر البيع</span><b id="nbo-total">0 ج.م</b></div>
+        </div>
+
+        <div class="field" id="otherWholesaleWrap" style="display:none;">
+          <button type="button" class="btn btn-outline" id="otherWholesaleBtn" onclick="toggleOtherWholesaleMode()"
+            style="width:100%;"><span data-ic="cart"></span> بيع بالجملة</button>
+        </div>
+
+        <div class="field" id="otherCreditWrap" style="display:none;">
+          <button type="button" class="btn btn-outline" id="otherCreditBtn" onclick="toggleCreditModeOther()"
+            style="width:100%;"><span data-ic="receipt"></span> آجل</button>
+        </div>
+        <div class="field" id="otherCreditPaidWrap" style="display:none;">
+          <label>المبلغ المدفوع الآن (ج.م)</label>
+          <input type="number" id="nbo-creditPaid" placeholder="0" inputmode="decimal" step="any"
+            oninput="updateCreditSummaryOther()">
+          <div style="font-size:12px; color:var(--muted); margin-top:4px;">المتبقي: <b id="nbo-creditRemaining">0</b>
+            ج.م</div>
+        </div>
+
+        <div class="field" id="otherNotesWrap" style="display:none;">
+          <label>ملاحظات (اختياري)</label>
+          <textarea id="nbo-notes" rows="2" placeholder="مثال: زبون عائد..."
+            style="width:100%; background:var(--bg-card); border:1px solid var(--line); color:var(--cream); border-radius:12px; padding:10px; font-size:13px; resize:vertical; font-family:inherit;"></textarea>
+        </div>
+
+        <button class="btn btn-primary" id="otherSaveBtn" style="display:none;" onclick="saveOtherSale()"><span
+            data-ic="check"></span> تأكيد بيع المنتج</button>
+      </div>
+
+      <div id="nb-readyproductTab" style="display:none;">
+        <div class="field search-wrap">
+          <label>ابحث عن اسم المنتج الجاهز</label>
+          <input type="text" id="rpSearchInput" placeholder="اكتب اسم المنتج..." autocomplete="off"
+            oninput="renderReadyProductSearchSuggest()" onfocus="renderReadyProductSearchSuggest()"
+            onblur="setTimeout(()=>document.getElementById('rpSearchSuggest').style.display='none',150)">
+          <div class="search-suggest" id="rpSearchSuggest" style="display:none;"></div>
+        </div>
+        <div id="rpPickWrap"></div>
+
+        <div class="field" id="rpQtyWrap" style="display:none;">
+          <label>الكمية</label>
+          <input type="number" id="nbo-rp-qty" value="1" min="1" step="1" inputmode="numeric"
+            oninput="updateReadyProductSaleSummary()">
+        </div>
+
+        <div class="field" id="rpPriceWrap" style="display:none;">
+          <label>سعر بيع الوحدة (ج.م)</label>
+          <input type="number" id="nbo-rp-price" inputmode="decimal" step="any"
+            oninput="updateReadyProductSaleSummary()">
+        </div>
+
+        <div class="summary-box" id="rpSummaryBox" style="display:none;">
+          <div class="summary-line total"><span>إجمالي سعر البيع</span><b id="nbo-rp-total">0 ج.م</b></div>
+        </div>
+
+        <div class="field" id="rpWholesaleWrap" style="display:none;">
+          <button type="button" class="btn btn-outline" id="rpWholesaleBtn" onclick="toggleRPWholesaleMode()"
+            style="width:100%;"><span data-ic="cart"></span> بيع بالجملة</button>
+        </div>
+
+        <div class="field" id="rpCreditWrap" style="display:none;">
+          <button type="button" class="btn btn-outline" id="rpCreditBtn" onclick="toggleCreditModeRP()"
+            style="width:100%;"><span data-ic="receipt"></span> آجل</button>
+        </div>
+        <div class="field" id="rpCreditPaidWrap" style="display:none;">
+          <label>المبلغ المدفوع الآن (ج.م)</label>
+          <input type="number" id="nbo-rp-creditPaid" placeholder="0" inputmode="decimal" step="any"
+            oninput="updateCreditSummaryRP()">
+          <div style="font-size:12px; color:var(--muted); margin-top:4px;">المتبقي: <b id="nbo-rp-creditRemaining">0</b>
+            ج.م</div>
+        </div>
+
+        <div class="field" id="rpNotesWrap" style="display:none;">
+          <label>ملاحظات (اختياري)</label>
+          <textarea id="nbo-rp-notes" rows="2" placeholder="مثال: زبون عائد..."
+            style="width:100%; background:var(--bg-card); border:1px solid var(--line); color:var(--cream); border-radius:12px; padding:10px; font-size:13px; resize:vertical; font-family:inherit;"></textarea>
+        </div>
+
+        <button class="btn btn-primary" id="rpSaveBtn" style="display:none;" onclick="saveReadyProductSale()"><span
+            data-ic="check"></span> تأكيد بيع المنتج</button>
+      </div>
+    </div>
+
+
+    <!-- ===================== INVOICES (was history) ===================== -->
+
+    <!-- ===================== SETTINGS ===================== -->
+    <div class="screen" id="screen-settings">
+      <h1 class="page-title"><span class="back-title-btn" data-ic="back" onclick="goBack()"></span><span
+          data-ic="settings"></span> الإعدادات</h1>
+
+      <div class="section-head">
+        <h2><span data-ic="settings"></span>الثيمات</h2><span></span>
+      </div>
+      <div class="card" style="margin-bottom:16px;">
+        <p style="font-size:13px; color:var(--muted); line-height:1.9; margin:0 0 14px 0;">تحكم في حجم الخط ولون الموقع.
+        </p>
+        <div class="field" style="margin-bottom:14px;">
+          <label style="display:flex; justify-content:space-between; align-items:center;">حجم الخط <span
+              id="fontSizeLabel" style="color:var(--red); font-weight:700;"></span></label>
+          <input type="range" id="fontSizeSlider" min="0" max="4" step="1" style="width:100%; accent-color:var(--red);"
+            oninput="changeFontSize(this.value)">
+        </div>
+        <div class="field">
+          <label>لون الموقع</label>
+          <div id="themeColorPicker" style="display:flex; gap:10px; margin-top:8px; flex-wrap:wrap;"></div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>الحساب</h2><span></span>
+      </div>
+      <div class="settings-list">
+        <div class="card" onclick="workerSignOut()" style="color:var(--red);"><span class="lbl"><span
+              data-ic="x"></span> تسجيل خروج</span><span class="arrow" data-ic="back-flip"></span></div>
+      </div>
+
+      <div style="text-align:center; margin-top:26px; color:var(--muted); font-size:12.5px;">
+        رشة برفان — للعود والبخور<br>نسخة العامل ١.٠
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom nav -->
+  <div class="bottomnav">
+    <div class="nav-item active" data-screen="dashboard" onclick="goScreen('dashboard')">
+      <div class="n-ic" data-ic="home"></div>
+      <div>الرئيسية</div>
+    </div>
+    <div class="nav-item" data-screen="newbottle" onclick="openNewBottle()">
+      <div class="n-ic" data-ic="plus"></div>
+      <div>زجاجة جديدة</div>
+    </div>
+    <div class="nav-item" data-screen="settings" onclick="goScreen('settings')">
+      <div class="n-ic" data-ic="settings"></div>
+      <div>الإعدادات</div>
+    </div>
+  </div>
+
+
+
+  <!-- ===================== MODAL: GENERIC CONFIRM ===================== -->
+  <div class="modal-bg" id="modalConfirm" style="align-items:center; z-index:200;">
+    <div class="modal" style="border-radius:20px; max-width:360px; text-align:center;">
+      <div style="margin-bottom:16px;"><span data-ic="warn" style="font-size:40px; color:var(--red);"></span></div>
+      <h3 id="confirmTitle" style="justify-content:center; font-size:17px; margin-bottom:8px;">تأكيد العملية</h3>
+      <p id="confirmMsg" style="font-size:13px; color:var(--muted); line-height:1.9; margin:0 0 20px 0;"></p>
+      <div style="display:flex; gap:10px;">
+        <button class="btn btn-outline" style="flex:1;" onclick="closeModal('modalConfirm')"><span data-ic="x"></span>
+          إلغاء</button>
+        <button class="btn btn-primary" style="flex:1;" id="confirmOkBtn"><span data-ic="check"></span> تأكيد</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: SALE DETAIL ===================== -->
+  <div class="modal-bg" id="modalSaleDetail">
+    <div class="modal" style="max-width:420px;">
+      <h3><span id="saleDetailTitle">تفاصيل البيع</span><span class="close" onclick="closeModal('modalSaleDetail')"
+          data-ic="x"></span></h3>
+      <div id="saleDetailBody"></div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: EXIT CONFIRM ===================== -->
+  <div class="modal-bg" id="modalExit" style="align-items:center; z-index:600;">
+    <div class="modal" style="border-radius:20px; max-width:360px; text-align:center;">
+      <div style="margin-bottom:16px;"><span data-ic="warn" style="font-size:40px; color:var(--red);"></span></div>
+      <h3 style="justify-content:center; font-size:17px; margin-bottom:8px;">هل تريد الخروج؟</h3>
+      <p style="font-size:13px; color:var(--muted); line-height:1.9; margin:0 0 20px 0;">هتخرج من الموقع وتمشي.</p>
+      <div style="display:flex; gap:10px;">
+        <button class="btn btn-outline" style="flex:1;"
+          onclick="closeModal('modalExit'); history.pushState(null,'',location.href);"><span data-ic="x"></span>
+          لا</button>
+        <button class="btn btn-primary" style="flex:1;" id="exitConfirmBtn"><span data-ic="check"></span> نعم</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== LOADING (auto-login) ===================== -->
+  <div class="modal-bg show" id="loadingOverlay" style="align-items:center; z-index:400; background:var(--bg);">
+    <div class="modal" style="border-radius:20px; max-width:340px; text-align:center;">
+      <h3 style="justify-content:center; gap:8px;"><span data-ic="lock"></span> <span>جاري التحميل...</span></h3>
+      <p style="font-size:12.5px; color:var(--muted); line-height:1.9; margin:0 0 16px 0;">يتم تسجيل الدخول تلقائيًا.
+      </p>
+    </div>
+  </div>
+
+  <!-- ===================== PIN LOCK ===================== -->
+  <div class="modal-bg" id="pinLockOverlay" style="align-items:center; z-index:500; background:var(--bg);">
+    <div class="modal" style="border-radius:20px; max-width:340px; text-align:center;">
+      <h3 style="justify-content:center; gap:8px;"><span data-ic="lock"></span> <span>تسجيل الدخول</span></h3>
+      <p style="font-size:12.5px; color:var(--muted); line-height:1.9; margin:0 0 16px 0;">ادخل رمز الدخول (PIN) بتاعك
+        عشان تدخل.</p>
+      <div class="field">
+        <input type="password" id="pinInput1" maxlength="6" inputmode="numeric" pattern="[0-9]*"
+          placeholder="ادخل الرمز"
+          style="text-align:center; font-size:22px; letter-spacing:8px; width:100%; background:var(--bg-card); border:1px solid var(--line); color:var(--cream); border-radius:12px; padding:12px;"
+          oninput="this.value=this.value.replace(/[^0-9]/g,''); tryAutoPinUnlock()">
+      </div>
+      <div id="pinLockError" style="color:var(--red); font-size:13px; margin-bottom:10px; display:none;"></div>
+      <button class="btn btn-primary" id="pinLockBtn" onclick="submitPinLock()"><span data-ic="check"></span>
+        دخول</button>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: CHANGE PIN ===================== -->
+
+  <div class="toast" id="toast"></div>
+
+  <div class="install-banner" id="installBanner">
+    <div class="ib-icon"><img src="icon-192.png" alt=""></div>
+    <div class="ib-text">
+      <b>ثبّت تطبيق رشة برفان - عامل</b>
+      <span id="installBannerSub">أضف التطبيق لشاشتك الرئيسية لفتحه بسرعة</span>
+    </div>
+    <div class="ib-actions">
+      <button class="ib-install" id="installBannerBtn" onclick="handleInstallClick()">تثبيت</button>
+      <button class="ib-close" onclick="dismissInstallBanner()" data-ic="x"></button>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"
+    onerror="window._fbLoadFailed=true"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"
+    onerror="window._fbLoadFailed=true"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"
+    onerror="window._fbLoadFailed=true"></script>
+  <script>
+    /* ============ ICONS (inline SVG, no emoji) ============ */
+    const ICONS = {
+      home: '<svg class="ic" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg>',
+      oil: '<svg class="ic" viewBox="0 0 24 24"><path d="M10 3h4"/><path d="M10 3v3.2c0 .5-.2 1-.6 1.4L7 10c-1 1-1.5 2.3-1.5 3.7V18a3 3 0 0 0 3 3h7a3 3 0 0 0 3-3v-4.3c0-1.4-.5-2.7-1.5-3.7l-2.4-2.4c-.4-.4-.6-.9-.6-1.4V3"/><path d="M7.5 14.5h9"/></svg>',
+      box: '<svg class="ic" viewBox="0 0 24 24"><path d="m3.5 7 8.5-4 8.5 4-8.5 4-8.5-4Z"/><path d="M3.5 7v10l8.5 4 8.5-4V7"/><path d="M12 11v10"/></svg>',
+      plus: '<svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+      receipt: '<svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18l-2.5-1.5L13 21l-1-1.5L11 21l-2.5-1.5L6 21V3Z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
+      settings: '<svg class="ic" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a7.48 7.48 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>',
+      wave: '<svg class="ic" viewBox="0 0 24 24"><path d="M18 12.5c-.5-1-1-2.5-.5-4 .5-1.5 1-2 1-3.5S17.5 2 16 2"/><path d="M7 22v-4a4 4 0 0 1 4-4h.5a2.5 2.5 0 0 0 2.5-2.5V7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v3"/><path d="M3 22v-3.5A3.5 3.5 0 0 1 6.5 15H7"/></svg>',
+      sparkle: '<svg class="ic" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M3 12h3M18 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/><circle cx="12" cy="12" r="2.4"/></svg>',
+      drop: '<svg class="ic" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/></svg>',
+      'drop-sm': '<svg class="ic" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/></svg>',
+      bottle: '<svg class="ic" viewBox="0 0 24 24"><path d="M10 2h4v3.2c0 .5.2 1 .5 1.3l1 1c.9.9 1.5 2.2 1.5 3.5V19a3 3 0 0 1-3 3h-3a3 3 0 0 1-3-3v-8c0-1.3.6-2.6 1.5-3.5l1-1c.3-.3.5-.8.5-1.3V2Z"/><path d="M9 13h6"/></svg>',
+      check: '<svg class="ic" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></svg>',
+      x: '<svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+      edit: '<svg class="ic" viewBox="0 0 24 24"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="M13.5 6.5l3 3"/></svg>',
+      trash: '<svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7"/><path d="M6.5 7 7.3 19a2 2 0 0 0 2 1.9h5.4a2 2 0 0 0 2-1.9L17.5 7"/><path d="M10.2 11v6M13.8 11v6"/></svg>',
+      warn: '<svg class="ic" viewBox="0 0 24 24"><path d="M12 3.5 22 20H2L12 3.5Z"/><path d="M12 10v4"/><circle cx="12" cy="17" r=".2" fill="currentColor" stroke="none"/></svg>',
+      cloud: '<svg class="ic" viewBox="0 0 24 24"><path d="M7 18h10.5a3.5 3.5 0 0 0 .5-6.96A5.5 5.5 0 0 0 7.6 9.55 4 4 0 0 0 7 18Z"/></svg>',
+      download: '<svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><rect x="3" y="17" width="18" height="4" rx="1"/></svg>',
+      plug: '<svg class="ic" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12l-1 4a5 5 0 0 1-5 4h0a5 5 0 0 1-5-4L6 8Z"/><path d="M12 16v5"/></svg>',
+      save: '<svg class="ic" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5V4Z"/><path d="M8 4v5h7V4"/><path d="M8 14h8v6H8z"/></svg>',
+      'back-flip': '<svg class="ic" viewBox="0 0 24 24"><path d="M9 5 16 12l-7 7"/></svg>',
+      back: '<svg class="ic" viewBox="0 0 24 24"><path d="M5 12H19m0 0-6-6m6 6-6 6"/></svg>',
+      sun: '<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.2M12 19.8V22M4.2 4.2l1.55 1.55M18.25 18.25l1.55 1.55M2 12h2.2M19.8 12H22M4.2 19.8l1.55-1.55M18.25 5.75l1.55-1.55"/></svg>',
+      moon: '<svg class="ic" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>',
+      search: '<svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3"/></svg>',
+      lock: '<svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+      eye: '<svg class="ic" viewBox="0 0 24 24"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
+      'eye-off': '<svg class="ic" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.2A10.6 10.6 0 0 1 12 5c6.2 0 10 7 10 7a17.9 17.9 0 0 1-3.4 4.3M6.6 6.6C4 8.3 2 12 2 12s3.8 7 10 7a10.7 10.7 0 0 0 4-.8"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>',
+      upload: '<svg class="ic" viewBox="0 0 24 24"><path d="M12 21V9m0 0l-4 4m4-4l4 4"/><rect x="3" y="3" width="18" height="4" rx="1"/></svg>',
+      users: '<svg class="ic" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    };
+    function ic(name) { return ICONS[name] || ''; }
+    function applyIcons(root) {
+      (root || document).querySelectorAll('[data-ic]').forEach(el => {
+        const name = el.getAttribute('data-ic');
+        if (el.dataset.icDone === name) return;
+        el.insertAdjacentHTML('afterbegin', ic(name) + ' ');
+        el.dataset.icDone = name;
+      });
+    }
+
+    /* ============ THEME ============ */
+    const THEME_KEY = 'rashet_barfan_theme';
+    function applyThemeIcon() {
+      const t = document.documentElement.getAttribute('data-theme') || 'dark';
+      const btn = document.getElementById('themeToggleBtn');
+      btn.innerHTML = t === 'light' ? ic('moon') : ic('sun');
+      const lbl = document.getElementById('themeSettingsLabel');
+      if (lbl) lbl.innerHTML = ic('sun') + ' مظهر التطبيق';
+    }
+    function setTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      localStorage.setItem(THEME_KEY, t);
+      applyThemeIcon();
+      const savedAccent = parseInt(localStorage.getItem(ACCENT_KEY));
+      applyThemeColors(isNaN(savedAccent) ? 0 : savedAccent);
+    }
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+      setTheme(cur === 'light' ? 'dark' : 'light');
+      saveWorkerPrefs();
+    }
+    (function initTheme() {
+      const saved = localStorage.getItem(THEME_KEY) || 'dark';
+      document.documentElement.setAttribute('data-theme', saved);
+    })();
+
+    /* ============ FONT SIZE & ACCENT COLOR ============ */
+    const FONT_SIZE_KEY = 'rashet_barfan_worker_fontsize';
+    const ACCENT_KEY = 'rashet_barfan_worker_accent';
+    const FONT_SIZES = ['13px', '14px', '15px', '16px', '18px'];
+    const FONT_LABELS = ['صغير', 'متوسط صغير', 'متوسط', 'متوسط كبير', 'كبير'];
+
+    const THEMES = [
+      {
+        name: 'كلاسيك', preview: '#e30613',
+        dark: { '--bg': '#0b0b0c', '--bg-elev': '#151517', '--bg-card': '#1b1b1e', '--red': '#e30613', '--red-dark': '#a80410', '--cream': '#f4efe6', '--white': '#ffffff', '--muted': '#8a8a90', '--line': '#2a2a2e', '--ok': '#2fbf71', '--warn': '#e30613', '--topbar-grad-1': '#111112', '--topbar-grad-2': '#0b0b0c', '--oil-ic-bg': '#241012', '--oil-ic-bd': '#3a1418', '--shadow-primary': '0 4px 10px rgb(227,6,19)' },
+        light: { '--bg': '#f3efe6', '--bg-elev': '#ffffff', '--bg-card': '#ffffff', '--red': '#c8041a', '--red-dark': '#9c0313', '--cream': '#221f1a', '--white': '#ffffff', '--muted': '#77726a', '--line': '#e4ddce', '--ok': '#1f9d5c', '--warn': '#c8041a', '--topbar-grad-1': '#ffffff', '--topbar-grad-2': '#f3efe6', '--oil-ic-bg': '#f7e6e4', '--oil-ic-bd': '#e9c9c6', '--shadow-primary': '0 4px 10px rgb(200,4,26)' }
+      },
+      {
+        name: 'محيط', preview: '#3b82f6',
+        dark: { '--bg': '#0a1628', '--bg-elev': '#0f1f38', '--bg-card': '#132744', '--red': '#3b82f6', '--red-dark': '#2563eb', '--cream': '#e8edf5', '--white': '#ffffff', '--muted': '#7a8ba8', '--line': '#1e3a5f', '--ok': '#22d3ee', '--warn': '#f59e0b', '--topbar-grad-1': '#0d1d35', '--topbar-grad-2': '#0a1628', '--oil-ic-bg': '#132744', '--oil-ic-bd': '#1e3a5f', '--shadow-primary': '0 4px 10px rgb(59,130,246)' },
+        light: { '--bg': '#eef2f7', '--bg-elev': '#ffffff', '--bg-card': '#ffffff', '--red': '#2563eb', '--red-dark': '#1d4ed8', '--cream': '#1a2744', '--white': '#ffffff', '--muted': '#6b7fa0', '--line': '#d4dde8', '--ok': '#0891b2', '--warn': '#d97706', '--topbar-grad-1': '#ffffff', '--topbar-grad-2': '#eef2f7', '--oil-ic-bg': '#e0ecf7', '--oil-ic-bd': '#bdd4eb', '--shadow-primary': '0 4px 10px rgb(37,99,216)' }
+      },
+      {
+        name: 'غابة', preview: '#22c55e',
+        dark: { '--bg': '#0a1a0f', '--bg-elev': '#0f2415', '--bg-card': '#14301c', '--red': '#22c55e', '--red-dark': '#16a34a', '--cream': '#e6f5eb', '--white': '#ffffff', '--muted': '#7aa88a', '--line': '#1e4029', '--ok': '#4ade80', '--warn': '#ef4444', '--topbar-grad-1': '#0d2012', '--topbar-grad-2': '#0a1a0f', '--oil-ic-bg': '#14301c', '--oil-ic-bd': '#1e4029', '--shadow-primary': '0 4px 10px rgb(34,197,94)' },
+        light: { '--bg': '#eef7f0', '--bg-elev': '#ffffff', '--bg-card': '#ffffff', '--red': '#16a34a', '--red-dark': '#15803d', '--cream': '#1a3320', '--white': '#ffffff', '--muted': '#6a8f78', '--line': '#d4e8da', '--ok': '#16a34a', '--warn': '#dc2626', '--topbar-grad-1': '#ffffff', '--topbar-grad-2': '#eef7f0', '--oil-ic-bg': '#dceee2', '--oil-ic-bd': '#b8ddc2', '--shadow-primary': '0 4px 10px rgb(22,163,74)' }
+      },
+      {
+        name: 'ملكي', preview: '#a855f7',
+        dark: { '--bg': '#12081f', '--bg-elev': '#1a0d2e', '--bg-card': '#221240', '--red': '#a855f7', '--red-dark': '#9333ea', '--cream': '#f0e6ff', '--white': '#ffffff', '--muted': '#9a85b5', '--line': '#352050', '--ok': '#c084fc', '--warn': '#f43f5e', '--topbar-grad-1': '#160b26', '--topbar-grad-2': '#12081f', '--oil-ic-bg': '#221240', '--oil-ic-bd': '#352050', '--shadow-primary': '0 4px 10px rgb(168,85,247)' },
+        light: { '--bg': '#f5f0fa', '--bg-elev': '#ffffff', '--bg-card': '#ffffff', '--red': '#9333ea', '--red-dark': '#7e22ce', '--cream': '#2a1548', '--white': '#ffffff', '--muted': '#8a75a5', '--line': '#e0d4ee', '--ok': '#a855f7', '--warn': '#e11d48', '--topbar-grad-1': '#ffffff', '--topbar-grad-2': '#f5f0fa', '--oil-ic-bg': '#ede4f7', '--oil-ic-bd': '#d5c4eb', '--shadow-primary': '0 4px 10px rgb(147,51,234)' }
+      },
+      {
+        name: 'غروب', preview: '#f97316',
+        dark: { '--bg': '#1a0f0a', '--bg-elev': '#241510', '--bg-card': '#2e1c14', '--red': '#f97316', '--red-dark': '#ea580c', '--cream': '#fef0e6', '--white': '#ffffff', '--muted': '#b89580', '--line': '#4a2e1e', '--ok': '#fbbf24', '--warn': '#ef4444', '--topbar-grad-1': '#1e120c', '--topbar-grad-2': '#1a0f0a', '--oil-ic-bg': '#2e1c14', '--oil-ic-bd': '#4a2e1e', '--shadow-primary': '0 4px 10px rgb(249,115,22)' },
+        light: { '--bg': '#fdf5ee', '--bg-elev': '#ffffff', '--bg-card': '#ffffff', '--red': '#ea580c', '--red-dark': '#c2410c', '--cream': '#3d2212', '--white': '#ffffff', '--muted': '#9a8070', '--line': '#f0ddd0', '--ok': '#d97706', '--warn': '#dc2626', '--topbar-grad-1': '#ffffff', '--topbar-grad-2': '#fdf5ee', '--oil-ic-bg': '#fae8d8', '--oil-ic-bd': '#f0d0b8', '--shadow-primary': '0 4px 10px rgb(234,88,12)' }
+      }
+    ];
+
+    function applyFontSize(idx) {
+      const zoomLevels = [0.85, 0.92, 1, 1.08, 1.2];
+      const zoom = zoomLevels[idx] || 1;
+      document.documentElement.style.zoom = zoom;
+      const lbl = document.getElementById('fontSizeLabel');
+      if (lbl) lbl.textContent = FONT_LABELS[idx] || '';
+      const slider = document.getElementById('fontSizeSlider');
+      if (slider) slider.value = idx;
+    }
+    function changeFontSize(idx) {
+      idx = parseInt(idx);
+      applyFontSize(idx);
+      localStorage.setItem(FONT_SIZE_KEY, idx);
+      saveWorkerPrefs();
+    }
+    function applyThemeColors(themeIdx) {
+      const isDark = (document.documentElement.getAttribute('data-theme') || 'dark') === 'dark';
+      const theme = THEMES[themeIdx] || THEMES[0];
+      const vars = isDark ? theme.dark : theme.light;
+      Object.entries(vars).forEach(([k, v]) => document.documentElement.style.setProperty(k, v));
+      renderThemeColorPicker(themeIdx);
+    }
+    function changeThemeColor(idx) {
+      idx = parseInt(idx);
+      applyThemeColors(idx);
+      localStorage.setItem(ACCENT_KEY, idx);
+      saveWorkerPrefs();
+    }
+    function renderThemeColorPicker(selectedIdx) {
+      const wrap = document.getElementById('themeColorPicker');
+      if (!wrap) return;
+      wrap.innerHTML = THEMES.map((t, i) => {
+        const isActive = i === selectedIdx;
+        return `<div onclick="changeThemeColor(${i})" style="width:40px; height:40px; border-radius:50%; background:${t.preview}; cursor:pointer; border:3px solid ${isActive ? 'var(--cream)' : 'transparent'}; box-shadow:0 2px 8px rgba(0,0,0,.3); transition:border .2s;" title="${t.name}"></div>`;
+      }).join('');
+    }
+
+    async function loadWorkerPrefs(workerId) {
+      try {
+        const doc = await db.collection('workers').doc(workerId).get();
+        if (doc.exists) {
+          const data = doc.data();
+          const localFont = localStorage.getItem(FONT_SIZE_KEY);
+          const localAccent = localStorage.getItem(ACCENT_KEY);
+          const localTheme = localStorage.getItem(THEME_KEY);
+          if (data.fontSize !== undefined && (localFont === null || localFont === '')) {
+            applyFontSize(data.fontSize);
+            localStorage.setItem(FONT_SIZE_KEY, data.fontSize);
+          }
+          if (data.themeIdx !== undefined && (localAccent === null || localAccent === '')) {
+            applyThemeColors(data.themeIdx);
+            localStorage.setItem(ACCENT_KEY, data.themeIdx);
+          }
+          if (data.isDark !== undefined && (localTheme === null || localTheme === '')) {
+            setTheme(data.isDark ? 'dark' : 'light');
+          }
+        }
+      } catch (e) { }
+    }
+
+    async function saveWorkerPrefs() {
+      if (!currentWorker || !currentWorker.id) return;
+      const fontSize = parseInt(localStorage.getItem(FONT_SIZE_KEY));
+      const themeIdx = parseInt(localStorage.getItem(ACCENT_KEY));
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      try {
+        await db.collection('workers').doc(currentWorker.id).update({
+          fontSize: isNaN(fontSize) ? 2 : fontSize,
+          themeIdx: isNaN(themeIdx) ? 0 : themeIdx,
+          isDark: isDark
+        });
+      } catch (e) { }
+    }
+
+    (function initCustomization() {
+      const savedFont = parseInt(localStorage.getItem(FONT_SIZE_KEY));
+      applyFontSize(isNaN(savedFont) ? 2 : savedFont);
+      const savedAccent = parseInt(localStorage.getItem(ACCENT_KEY));
+      applyThemeColors(isNaN(savedAccent) ? 0 : savedAccent);
+    })();
+
+    /* ============ CONFIG / DB (CLOUD) ============ */
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCptccFSD2qUjWdxCTnzO0vRik7fr8RHF4",
+      authDomain: "rashet-barfan.firebaseapp.com",
+      projectId: "rashet-barfan",
+      storageBucket: "rashet-barfan.firebasestorage.app",
+      messagingSenderId: "81578875819",
+      appId: "1:81578875819:web:25d38bd5cfa720d65910ee"
+    };
+    let db = null;
+    const LOGO_B64 = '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';
+    let DB = { oils: [], sales: [], wholesaleSales: [], bottles: [], alcohol: null, others: [], agedOils: [], readyProducts: [], workers: [] }; // local mirror kept in sync via Firestore listeners
+    const ROLE = 'worker'; // هذه نسخة العامل
+    let unsubOils = null, unsubSales = null, unsubBottles = null, unsubAlcohol = null, unsubOthers = null, unsubAgedOils = null, unsubReadyProducts = null, unsubWholesaleSales = null, unsubWorkers = null;
+    let currentWorker = null; // { id, name } — set after worker enters PIN
+
+    /* ============ SHARED WORKER ACCOUNT ============ */
+    const SHARED_WORKER_EMAIL = 'worker.rashetbarfan@gmail.com';
+    const SHARED_WORKER_PASSWORD = 'Rb@Worker_26!';
+    const SHARED_WORKER_AUTH_UID = 'EeHAqJ6DrzYBbdQCvgQVfmi2SX73';
+    function resolveSoldByLabel(s) {
+      if (s.workerName) return s.workerName;
+      if (s.soldBy === 'worker') return 'عامل';
+      return 'ادمن';
+    }
+    function resolveSoldByColor(s) {
+      return s.soldBy === 'worker' ? 'var(--red)' : 'var(--ok)';
+    }
+
+    const BOTTLE_SIZES = [16, 20, 25, 35, 40, 50, 75, 100];
+    const BOTTLE_TYPES = ['عادية', 'شكل'];
+    const MARBLE_TYPE = 'بلية';
+    function bottleSizeLabel(size, type) { return fmt(size) + ' ' + (type === MARBLE_TYPE ? 'جم (بلية)' : 'مل'); }
+
+    function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+    /* ===== Arabic-Indic numerals everywhere ===== */
+    function arNum(n) {
+      if (n === null || n === undefined || isNaN(n)) n = 0;
+      return new Intl.NumberFormat('ar-EG', { numberingSystem: 'arab', maximumFractionDigits: 2, useGrouping: true }).format(n).replace(/٬/g, ',');
+    }
+    function arInt(n) {
+      if (n === null || n === undefined || isNaN(n)) n = 0;
+      return new Intl.NumberFormat('ar-EG', { numberingSystem: 'arab', maximumFractionDigits: 2, useGrouping: true }).format(n).replace(/٬/g, ',');
+    }
+    function fmt(n) { return arNum(n || 0); }
+    function fmtAlcohol(ml) {
+      ml = Math.round(ml || 0);
+      if (ml <= 0) return '0 مل';
+      if (ml < 1000) return ml.toLocaleString('en-US') + ' مل';
+      const liters = Math.floor(ml / 1000);
+      const remainder = ml % 1000;
+      if (remainder === 0) return liters + ' لتر';
+      return liters + ' لتر + ' + remainder.toLocaleString('en-US') + ' مل';
+    }
+    function todayStr() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+    function monthStr() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(window._toastT);
+      window._toastT = setTimeout(() => t.classList.remove('show'), 5000);
+    }
+
+    /* ============ NAV ============ */
+    let currentScreen = 'dashboard';
+    const subScreens = [];
+    let _isPopState = false;
+    function goScreen(name, skipPush) {
+      if (!skipPush && !_isPopState && name !== currentScreen) history.pushState({ screen: name }, '', '#' + name);
+      currentScreen = name;
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-' + name).classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.screen === name));
+      window.scrollTo(0, 0);
+      if (name === 'dashboard') renderDashboard();
+      if (name === 'settings') applyIcons();
+      document.querySelectorAll('.back-title-btn').forEach(b => b.style.display = name === 'dashboard' ? 'none' : 'flex');
+      applyIcons();
+    }
+    const pageOrder = ['dashboard', 'newbottle', 'settings'];
+    const parentMap = { 'credit': 'settings', 'settings': 'newbottle', 'newbottle': 'dashboard' };
+    function goBack() {
+      if (parentMap[currentScreen]) {
+        goScreen(parentMap[currentScreen]);
+      } else {
+        goScreen('dashboard');
+      }
+    }
+    function openNewBottle() {
+      resetBottleForm();
+      resetOtherSaleForm();
+      resetReadyProductSaleForm();
+      switchNewBottleTab('bottle');
+      goScreen('newbottle');
+    }
+
+    /* ============ LOW STOCK ALERTS (oils + bottles + alcohol) ============ */
+    function getLowOils() { return DB.oils.filter(o => o.originalQty > 0 && (o.currentQty / o.originalQty) <= 0.10); }
+    function getLowBottles() { return DB.bottles.filter(b => b.originalQty > 0 && (b.currentQty / b.originalQty) <= 0.10); }
+    function isAlcoholLow() { return DB.alcohol && DB.alcohol.originalQty > 0 && (DB.alcohol.currentQty / DB.alcohol.originalQty) <= 0.10; }
+    function getOutOils() { return DB.oils.filter(o => o.originalQty > 0 && o.currentQty <= 0); }
+    function getOutBottles() { return DB.bottles.filter(b => b.originalQty > 0 && b.currentQty <= 0); }
+    function isAlcoholOut() { return DB.alcohol && DB.alcohol.originalQty > 0 && DB.alcohol.currentQty <= 0; }
+    function getOutOthers() { return (DB.others || []).filter(o => o.currentQty !== undefined && o.currentQty !== null && o.currentQty <= 0); }
+    function getOutReadyProducts() { return (DB.readyProducts || []).filter(r => r.currentQty !== undefined && r.currentQty !== null && r.currentQty <= 0); }
+
+    function renderLowStockAlerts(targetId, opts) {
+      opts = opts || {};
+      const wrap = document.getElementById(targetId);
+      if (!wrap) return;
+      const lowOils = opts.oils !== false ? getLowOils() : [];
+      const lowBottles = opts.bottles !== false ? getLowBottles() : [];
+      const alcLow = opts.alcohol !== false ? isAlcoholLow() : false;
+      const outOils = opts.oils !== false ? getOutOils() : [];
+      const outBottles = opts.bottles !== false ? getOutBottles() : [];
+      const alcOut = opts.alcohol !== false ? isAlcoholOut() : false;
+      const outOthers = opts.others !== false ? getOutOthers() : [];
+      const outRps = opts.readyproducts !== false ? getOutReadyProducts() : [];
+      const lines = [];
+      outOils.forEach(o => lines.push(`زيت ${o.name} — خلص خالص!`));
+      outBottles.forEach(b => lines.push(`زجاجة ${bottleSizeLabel(b.size, b.type)} (${b.type}) — خلصت خالص!`));
+      if (alcOut) lines.push(`الكحول خلص خالص!`);
+      outOthers.forEach(o => lines.push(`${o.name} — خلص خالص!`));
+      outRps.forEach(r => lines.push(`${r.name} — خلص خالص!`));
+      lowOils.forEach(o => lines.push(`زيت ${o.name} — متبقي ${fmt(o.currentQty)} جم فقط`));
+      lowBottles.forEach(b => lines.push(`زجاجة ${bottleSizeLabel(b.size, b.type)} (${b.type}) — متبقي ${arInt(b.currentQty)} فقط`));
+      if (alcLow) lines.push(`الكحول قرب يخلص — متبقي ${fmtAlcohol(DB.alcohol.currentQty)} فقط`);
+      if (lines.length === 0) { wrap.innerHTML = ''; return; }
+      wrap.innerHTML = `<div class="alert-banner">
+    <div class="a-ic">${ic('warn')}</div>
+    <div>
+      <b>تنبيه: مخزون لازم تتجدد</b>
+      <div class="a-list">${lines.map(l => `• ${l}`).join('<br>')}</div>
+    </div>
+  </div>`;
+    }
+
+    /* ============ DASHBOARD ============ */
+    function renderDashboard() {
+      const dateLbl = document.getElementById('todayDateLbl');
+      dateLbl.textContent = new Date().toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', numberingSystem: 'arab' });
+
+      const t = todayStr();
+      const workerUid = currentWorker ? currentWorker.id : null;
+      const todaySales = DB.sales.filter(s => workerUid && s.date === t && s.workerId === workerUid && !s.isWholesale);
+      const todayWholesale = (DB.wholesaleSales || []).filter(s => workerUid && s.date === t && s.workerId === workerUid);
+      const allToday = todaySales.concat(todayWholesale);
+
+      let todayOilGrams = 0;
+      let todayRevenue = 0;
+      allToday.forEach(s => {
+        todayRevenue += getSalePrice(s);
+        (s.oils || []).forEach(o => { if (o.type !== 'alcohol') todayOilGrams += (o.grams || 0); });
+      });
+
+      document.getElementById('statTodayRevenue').innerHTML = fmt(todayRevenue) + ' <small>ج.م</small>';
+      document.getElementById('statTodayCount').innerHTML = arInt(allToday.length) + ' <small>زجاجة</small>';
+      document.getElementById('statTodayOilGrams').innerHTML = fmt(todayOilGrams) + ' <small>جم</small>';
+
+      document.getElementById('todaySalesCountLbl').textContent = arInt(allToday.length) + ' عملية بيع';
+
+      const listEl = document.getElementById('todaySalesList');
+      if (allToday.length === 0) {
+        listEl.innerHTML = `<div class="empty-state"><div class="e-ic">${ic('bottle')}</div><p>لسه معملتش أي زجاجة النهارده.<br>دوس على "زجاجة جديدة" من تحت.</p></div>`;
+      } else {
+        const merged = aggregateDashboardSales(allToday);
+        listEl.innerHTML = merged.map(s => saleRowHTML(s)).join('');
+      }
+
+      applyThemeIcon();
+      applyIcons();
+    }
+
+    function getSalePrice(s) { return s.total || s.price || 0; }
+    function getSaleCost(s) {
+      if ((s.kind === 'other' || s.kind === 'readyproduct') && s.itemId) {
+        const coll = s.kind === 'other' ? DB.others : DB.readyProducts;
+        const product = coll ? coll.find(p => p.id === s.itemId) : null;
+        if (product && product.costPrice !== undefined) return product.costPrice * (s.qty || 1);
+      }
+      if (s.cost) return s.cost;
+      if (s.oils && s.oils.length > 0) return s.oils.reduce((a, o) => a + (o.cost || 0), 0);
+      return 0;
+    }
+    function aggregateDashboardSales(sales) {
+      const result = [];
+      const groups = {};
+      const order = [];
+      sales.slice().reverse().forEach(s => {
+        if (s.kind === 'credit-payment') { result.push(s); return; }
+        const oilsKey = JSON.stringify((s.oils || []).map(o => ({ id: o.oilId, g: o.grams })));
+        const key = [s.name, s.size || '', s.bottleType || '', s.kind || s.type || '', s.unitPrice || getSalePrice(s) / (s.qty || 1), s.soldBy || s.workerName || '', oilsKey, s.ts || ''].join('|');
+        if (!groups[key]) { groups[key] = []; order.push(key); }
+        groups[key].push(s);
+      });
+      order.forEach(key => {
+        const g = groups[key];
+        if (g.length === 1) { result.push(g[0]); return; }
+        const first = g[0];
+        const totalQty = g.reduce((a, s) => a + (s.qty || 1), 0);
+        const totalPrice = g.reduce((a, s) => a + getSalePrice(s), 0);
+        const totalCost = g.reduce((a, s) => a + getSaleCost(s), 0);
+        result.push({ ...first, qty: totalQty, total: totalPrice, cost: totalCost, profit: totalPrice - totalCost, _merged: true, _ids: g.map(s => s.id), _count: g.length });
+      });
+      return result;
+    }
+    function enrichWholesaleSale(s) {
+      if (!s || !s.isWholesale) return s;
+      if (!s.kind) s.kind = s.type || 'bottle';
+      if (s.type === 'bottle' && !s.size && s.itemId) {
+        const bDoc = (DB.bottles || []).find(b => b.id === s.itemId);
+        if (bDoc) { s.size = s.size || bDoc.size; s.bottleType = s.bottleType || bDoc.type; }
+      }
+      if (!s.cost && s.itemId) {
+        const collMap = { oil: 'oils', bottle: 'bottles', other: 'others', readyproduct: 'readyProducts' };
+        const coll = DB[collMap[s.type]];
+        const item = coll ? coll.find(i => i.id === s.itemId) : null;
+        if (item) {
+          if (s.type === 'oil') s.cost = (item.pricePerGram || 0) * (s.qty || 1);
+          else s.cost = (item.price || 0) * (s.qty || 1);
+          s.profit = getSalePrice(s) - s.cost;
+        }
+      }
+      return s;
+    }
+
+    function saleRowHTML(s) {
+      enrichWholesaleSale(s);
+      const time = new Date(s.ts).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit', numberingSystem: 'arab' });
+      const wsBadge = s.isWholesale ? ' <span style="font-size:10px; background:var(--accent,#f0ad4e); color:#000; padding:1px 6px; border-radius:4px;">جملة</span>' : '';
+      const oilNamesAll = (s.oils || []).filter(o => o.type !== 'alcohol' && o.name).map(o => o.name);
+      if (s.kind === 'other' || s.kind === 'readyproduct') {
+        const qtyBadge = (s._count > 1 || (s.qty || 1) > 1) ? `<span style="font-size:11px; background:var(--accent,#f0ad4e); color:#000; padding:1px 6px; border-radius:4px; margin-inline-start:4px;">×${arInt(s.qty)}</span>` : '';
+        const idsParam2 = s._merged ? s._ids.map(id => `'${id}'`).join(',') : null;
+        const onclick2 = idsParam2 ? `showMergedSaleDetail([${idsParam2}])` : `showSaleDetail('${s.id}')`;
+        return `<div class="card sale-row" onclick="${onclick2}" style="cursor:pointer;">
+      <div class="s-mid">
+        <b>${oilNamesAll.length > 0 ? oilNamesAll.join(' + ') : s.name}${qtyBadge}${wsBadge}</b>
+        <span>${time}</span>
+      </div>
+      <div class="s-price">
+        <b>${fmt(getSalePrice(s))} ج.م</b>
+      </div>
+    </div>`;
+      }
+      if (s.kind === 'oil' || s.type === 'oil') {
+        return `<div class="card sale-row" onclick="showSaleDetail('${s.id}')" style="cursor:pointer;">
+      <div class="s-ic">${ic('box')}</div>
+      <div class="s-mid">
+        <b>${s.name}${wsBadge}</b>
+        <span>زيت × ${arInt(s.qty || 0)} جم — ${time}</span>
+      </div>
+      <div class="s-price">
+        <b>${fmt(getSalePrice(s))} ج.م</b>
+      </div>
+    </div>`;
+      }
+      const oilNames = (s.oils || []).filter(o => o.type !== 'alcohol' && o.name).map(o => o.name);
+      const hasOils = oilNames.length > 0;
+      const cardTitle = hasOils ? oilNames.join(' + ') : (s.name || 'زجاجة ' + bottleSizeLabel(s.size, s.bottleType));
+      const qtyBadge = (s._count > 1 || (s.qty || 1) > 1) ? `<span style="font-size:11px; background:var(--accent,#f0ad4e); color:#000; padding:1px 6px; border-radius:4px; margin-inline-start:4px;">×${arInt(s.qty)}</span>` : '';
+      const idsParam = s._merged ? s._ids.map(id => `'${id}'`).join(',') : null;
+      const onclick = idsParam ? `showMergedSaleDetail([${idsParam}])` : `showSaleDetail('${s.id}')`;
+      return `<div class="card sale-row" onclick="${onclick}" style="cursor:pointer;">
+    ${!hasOils ? `<div class="s-ic">${ic('bottle')}</div>` : ''}
+    <div class="s-mid">
+      <b>${cardTitle}${qtyBadge}${wsBadge}</b>
+      <span>${bottleSizeLabel(s.size, s.bottleType)} — ${time}</span>
+    </div>
+    <div class="s-price">
+      <b>${fmt(getSalePrice(s))} ج.م</b>
+    </div>
+  </div>`;
+    }
+
+    function showSaleDetail(id) {
+      let s = DB.sales.find(x => x.id === id);
+      if (!s) s = (DB.wholesaleSales || []).find(x => x.id === id);
+      if (!s) return;
+      enrichWholesaleSale(s);
+      const time = new Date(s.ts).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit', numberingSystem: 'arab' });
+      const date = new Date(s.ts).toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric', numberingSystem: 'arab' });
+      const wsBadge = s.isWholesale ? '<span style="font-size:11px; background:var(--accent,#f0ad4e); color:#000; padding:2px 8px; border-radius:6px;">جملة</span> ' : '';
+      let details = '';
+      if (s.kind === 'other' || s.kind === 'readyproduct' || (s.isWholesale && s.kind === 'oil')) {
+        const detailQtyOilW = (s.kind === 'oil' || s.type === 'oil') ? arInt(s.qty || 0) + ' جم' : arInt(s.qty || 1);
+        details = `<div style="font-size:13px; color:var(--cream); line-height:2;">
+      ${wsBadge}المنتج: <b>${s.name}</b><br>
+      الكمية: <b>${detailQtyOilW}</b><br>
+      سعر البيع: <b>${fmt(getSalePrice(s))} ج.م</b>
+    </div>`;
+      } else {
+        let oilsHtml = '';
+        if (s.oils && s.oils.length > 0) {
+          oilsHtml = '<div style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border); font-size:12.5px; color:var(--cream); line-height:2;">';
+          s.oils.forEach(o => {
+            if (o.type === 'alcohol') {
+              oilsHtml += `كحول: ${arInt(o.grams)} مل<br>`;
+            } else {
+              oilsHtml += `${o.name}: ${arInt(o.grams)} جم<br>`;
+            }
+          });
+          oilsHtml += '</div>';
+        }
+        details = `<div style="font-size:13px; color:var(--cream); line-height:2;">
+      ${wsBadge}الزجاجة: <b>${s.name || 'زجاجة ' + bottleSizeLabel(s.size, s.bottleType)}</b><br>
+      الحجم: <b>${bottleSizeLabel(s.size, s.bottleType)}</b><br>
+      ${s.bottleType ? 'نوع الزجاجة: <b>' + s.bottleType + '</b><br>' : ''}
+      ${oilsHtml}
+    </div>
+    <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border); font-size:13px;">
+      <span>سعر البيع: <b>${fmt(getSalePrice(s))} ج.م</b></span>
+    </div>`;
+      }
+      document.getElementById('saleDetailTitle').textContent = 'تفاصيل البيع — ' + date;
+      document.getElementById('saleDetailBody').innerHTML = details;
+      document.getElementById('modalSaleDetail').classList.add('show');
+    }
+    function showMergedSaleDetail(ids) {
+      const sales = ids.map(id => DB.sales.find(x => x.id === id) || (DB.wholesaleSales || []).find(x => x.id === id)).filter(Boolean);
+      if (!sales.length) return;
+      const s = sales[0];
+      const totalQty = sales.reduce((a, x) => a + (x.qty || 1), 0);
+      const total_price = sales.reduce((a, x) => a + getSalePrice(x), 0);
+      const time = new Date(s.ts).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit', numberingSystem: 'arab' });
+      const date = new Date(s.ts).toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric', numberingSystem: 'arab' });
+      const oilNames = (s.oils || []).filter(o => o.type !== 'alcohol' && o.name).map(o => o.name);
+      const title = oilNames.length > 0 ? oilNames.join(' + ') : (s.name || 'زجاجة ' + bottleSizeLabel(s.size, s.bottleType));
+      let oilsHtml = '';
+      if (s.oils && s.oils.length > 0) {
+        oilsHtml = '<div style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border); font-size:12.5px; color:var(--cream); line-height:2;">';
+        s.oils.forEach(o => {
+          if (o.type === 'alcohol') oilsHtml += `كحول: ${arInt(o.grams)} مل<br>`;
+          else oilsHtml += `${o.name}: ${arInt(o.grams)} جم<br>`;
+        });
+        oilsHtml += '</div>';
+      }
+      const details = `<div style="font-size:13px; color:var(--cream); line-height:2;">
+    الزجاجة: <b>${title}</b><br>
+    الكمية الإجمالية: <b>${arInt(totalQty)}</b><br>
+    الحجم: <b>${bottleSizeLabel(s.size, s.bottleType)}</b><br>
+    ${oilsHtml}
+  </div>
+  <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border); font-size:13px;">
+    <span>سعر البيع: <b>${fmt(total_price)} ج.م</b></span>
+  </div>`;
+      document.getElementById('saleDetailTitle').textContent = 'تفاصيل البيع — ' + date;
+      document.getElementById('saleDetailBody').innerHTML = details;
+      document.getElementById('modalSaleDetail').classList.add('show');
+    }
+
+
+    function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+    document.addEventListener('click', e => {
+      const bg = e.target.closest('.modal-bg.show');
+      if (!bg || bg.id === 'modalExit' || bg.id === 'loadingOverlay' || bg.id === 'pinLockOverlay') return;
+      if (e.target === bg) closeModal(bg.id);
+    });
+
+    /* عرض تأكيد داخل التطبيق بدل confirm() الأصلي (اللي بيظهر اسم الدومين) */
+    function showConfirm(message, onConfirm, title, btnLabel) {
+      document.getElementById('confirmTitle').textContent = title || 'تأكيد العملية';
+      document.getElementById('confirmMsg').textContent = message;
+      const okBtn = document.getElementById('confirmOkBtn');
+      okBtn.innerHTML = ic('check') + ' ' + (btnLabel || 'تأكيد');
+      okBtn.onclick = () => { closeModal('modalConfirm'); onConfirm(); };
+      applyIcons(document.getElementById('modalConfirm'));
+      document.getElementById('modalConfirm').classList.add('show');
+    }
+
+
+    /* ============ INVENTORY: BOTTLES + ALCOHOL ============ */
+    function getBottleStock(size, type) {
+      return DB.bottles.find(b => String(b.size) === String(size) && b.type === type);
+    }
+    function renderInventory() {
+
+      const searchInput = document.getElementById('invPageSearch');
+      const q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+      const alcoholMatches = !q || 'الكحول'.includes(q) || 'alcohol'.includes(q);
+
+      // alcohol card
+      const a = DB.alcohol;
+      const alcWrap = document.getElementById('alcoholCard');
+      document.getElementById('invAlcoholSection').style.display = alcoholMatches ? '' : 'none';
+      if (!a || !a.originalQty) {
+        alcWrap.innerHTML = `<div class="inv-type-card">
+      <div class="it-ic">${ic('drop')}</div>
+      <div class="it-mid"><b>لسه معندكش مخزون كحول</b></div>
+    </div>`;
+      } else {
+        const pct = a.originalQty > 0 ? Math.max(0, Math.min(100, (a.currentQty / a.originalQty) * 100)) : 0;
+        const low = pct <= 10;
+        alcWrap.innerHTML = `<div class="inv-type-card ${low ? 'low' : ''}">
+      <div class="it-ic">${ic('drop')}</div>
+      <div class="it-mid"><b>الكحول</b><span>متبقي ${fmtAlcohol(a.currentQty)} من ${fmtAlcohol(a.originalQty)} — ${fmt(a.pricePerGram)} ج.م/مل</span></div>
+      <div class="it-right"><b>${low ? ic('warn') : arInt(Math.round(pct)) + '%'}</b></div>
+    </div>`;
+      }
+
+      // search results across oils + bottles (only shown while searching)
+      const sectionsNav = document.getElementById('invSectionsNav');
+      const resultsWrap = document.getElementById('invSearchResultsWrap');
+      if (!q) {
+        sectionsNav.style.display = '';
+        resultsWrap.innerHTML = '';
+      } else {
+        sectionsNav.style.display = 'none';
+        const oilMatches = DB.oils.filter(o => (o.name || '').toLowerCase().includes(q));
+        const bottleMatches = DB.bottles.filter(b => {
+          const label = (b.type === MARBLE_TYPE ? `بلية ${b.size}` : `${b.size} مل ${b.type}`).toLowerCase();
+          return label.includes(q);
+        });
+        const otherMatches = DB.others.filter(o => (o.name || '').toLowerCase().includes(q));
+        const rpMatches = DB.readyProducts.filter(o => (o.name || '').toLowerCase().includes(q));
+        let html = '';
+        if (rpMatches.length) {
+          html += `<div class="section-head"><h2>منتجات جاهزة</h2><span></span></div>` + rpMatches.map(invReadyProductCardReadOnlyHtml).join('');
+        }
+        if (oilMatches.length) {
+          html += `<div class="section-head"><h2>الزيوت</h2><span></span></div>` + oilMatches.map(invOilCardReadOnlyHtml).join('');
+        }
+        if (bottleMatches.length) {
+          html += `<div class="section-head"><h2>الزجاجات</h2><span></span></div>` + bottleMatches.map(invBottleCardReadOnlyHtml).join('');
+        }
+        if (otherMatches.length) {
+          html += `<div class="section-head"><h2>أخرى</h2><span></span></div>` + otherMatches.map(invOtherCardReadOnlyHtml).join('');
+        }
+        if (!alcoholMatches && oilMatches.length === 0 && bottleMatches.length === 0 && otherMatches.length === 0 && rpMatches.length === 0) {
+          html = `<div class="empty-state"><div class="e-ic">${ic('search')}</div><p>مفيش نتائج مطابقة للبحث.</p></div>`;
+        }
+        resultsWrap.innerHTML = html;
+      }
+      applyIcons();
+    }
+
+    /* ============ READ-ONLY INVENTORY CARDS (for search results) ============ */
+    function invOilCardReadOnlyHtml(o) {
+      const pct = o.originalQty > 0 ? Math.max(0, Math.min(100, (o.currentQty / o.originalQty) * 100)) : 0;
+      const low = pct <= 10;
+      return `<div class="oil-card">
+        <div class="oil-top">
+          <b>${o.name}</b>
+          <span class="oil-price">${fmt(o.pricePerGram)} ج.م / جرام</span>
+        </div>
+        <div class="oil-bar-track"><div class="oil-bar-fill ${low ? 'low' : ''}" style="width:${pct}%"></div></div>
+        <div class="oil-meta">
+          <span>متبقي: <b style="color:var(--cream)">${fmt(o.currentQty)} جم</b> من ${fmt(o.originalQty)} جم</span>
+          <span class="${low ? 'low-tag' : ''}">${low ? ic('warn') + ' لازم طلب جديد' : arInt(Math.round(pct)) + '%'}</span>
+        </div>
+      </div>`;
+    }
+    function invBottleCardReadOnlyHtml(b) {
+      const pct = b.originalQty > 0 ? Math.max(0, Math.min(100, (b.currentQty / b.originalQty) * 100)) : 0;
+      const low = pct <= 10;
+      const label = b.type === MARBLE_TYPE ? `بلية — ${fmt(b.size)} جم` : `${arInt(b.size)} مل — ${b.type}`;
+      return `<div class="inv-type-card ${low ? 'low' : ''}">
+        <div class="it-ic">${ic('bottle')}</div>
+        <div class="it-mid"><b>${label}</b><span>متبقي ${arInt(b.currentQty)} من ${arInt(b.originalQty)} — سعر ${fmt(b.price)} ج.م</span></div>
+        <div class="it-right"><b>${low ? ic('warn') : arInt(Math.round(pct)) + '%'}</b></div>
+      </div>`;
+    }
+    function invOtherCardReadOnlyHtml(o) {
+      const hasQty = o.currentQty !== undefined && o.currentQty !== null;
+      const qtyLine = hasQty ? `متبقي ${fmt(o.currentQty)} — ${fmt(o.price)} ج.م` : `${fmt(o.price)} ج.م`;
+      return `<div class="inv-type-card">
+        <div class="it-ic">${ic('box')}</div>
+        <div class="it-mid"><b>${o.name}</b><span>${qtyLine}</span></div>
+      </div>`;
+    }
+    function invReadyProductCardReadOnlyHtml(o) {
+      const hasQty = o.currentQty !== undefined && o.currentQty !== null;
+      const qtyLine = hasQty ? `متبقي ${fmt(o.currentQty)} — ${fmt(o.price)} ج.م` : `${fmt(o.price)} ج.م`;
+      return `<div class="inv-type-card">
+    <div class="it-ic">${ic('box')}</div>
+    <div class="it-mid"><b>${o.name}</b><span>${qtyLine}</span></div>
+  </div>`;
+    }
+
+
+
+
+
+    /* ============ NEW BOTTLE ============ */
+    let bottleOilRows = []; // {rowId, oilId, name, grams}
+    let agingOilRows = []; // {rowId, oilId, name, grams} — oilId هنا بيشاور على مخزون التعتيق
+    let agedBottleOilRows = []; // {rowId, oilId, name, grams} — aged oils added in bottle/aging tab
+    let nbSelectedSize = null;
+    let nbSelectedType = null;
+    let nbSelectedMarbleId = null;
+    let nbOwnBottle = false;
+    let nbBoughtBottleType = 'عادية';
+
+    function currentOilRows() { return nbActiveTab === 'aging' ? agingOilRows : bottleOilRows; }
+    function setCurrentOilRows(rows) { if (nbActiveTab === 'aging') { agingOilRows = rows; } else { bottleOilRows = rows; } }
+    function currentOilsSource() {
+      if (nbActiveTab === 'aging') {
+        const normal = DB.oils.map(o => Object.assign({}, o, { _collection: 'oils', type: 'normal', name: o.name + ' (زيت عادي)' }));
+        const alc = DB.alcohol ? [{ id: 'manual_alcohol', name: 'كحول (إضافة يدوية)', currentQty: DB.alcohol.currentQty, pricePerGram: DB.alcohol.pricePerGram, _collection: 'meta', type: 'alcohol' }] : [];
+        return [...normal, ...alc];
+      } else {
+        return DB.oils.map(o => Object.assign({}, o, { _collection: 'oils', type: 'normal' }));
+      }
+    }
+    function currentOilWord() { return nbActiveTab === 'aging' ? 'التعتيقة' : 'الزيت'; }
+
+    function resetBottleForm() {
+      document.getElementById('nb-name').value = '';
+      document.getElementById('nb-price').value = '';
+      document.getElementById('nb-qty').value = '1';
+      document.getElementById('nb-notes').value = '';
+      document.getElementById('oilSearchInput').value = '';
+      document.getElementById('oilSearchSuggest').style.display = 'none';
+      document.getElementById('agedOilSearchInput').value = '';
+      document.getElementById('agedOilSearchSuggest').style.display = 'none';
+      bottleOilRows = [];
+      agingOilRows = [];
+      agedBottleOilRows = [];
+      nbSelectedSize = null;
+      nbSelectedType = null;
+      nbSelectedMarbleId = null;
+      nbOwnBottle = false;
+      const toggleBtn = document.getElementById('ownBottleToggleBtn');
+      toggleBtn.classList.remove('active');
+      document.getElementById('ownBottleCountWrap').style.display = 'none';
+      document.getElementById('nb-ownBottleCount').value = '1';
+      document.getElementById('oilPickRows').innerHTML = '';
+      document.getElementById('agedOilPickRows').innerHTML = '';
+      renderSizeGrid();
+      document.getElementById('typeSection').style.display = 'none';
+      updateBottleSummary();
+    }
+
+
+    function toggleOwnBottle() {
+      nbOwnBottle = !nbOwnBottle;
+      nbBoughtBottleType = 'عادية';
+      const btn = document.getElementById('ownBottleToggleBtn');
+      btn.classList.toggle('active', nbOwnBottle);
+      renderTypeRow();
+      updateBottleSummary();
+    }
+
+    function pickBoughtBottleType(type) {
+      nbBoughtBottleType = type;
+      updateBottleSummary();
+    }
+
+
+    /* لما "الزجاجة موجودة" مفعّلة وحجم عادي (مش بلية)، بنختار تلقائيًا أي نوع زجاجة متوفر بنفس المقاس
+       عشان نقدر نحسب سعر وخصم الزجاجات اللي هتتاخد من مخزون المحل (لو الزبون مجابش كل العدد) */
+    function autoPickBottleType(size) {
+      const candidates = BOTTLE_TYPES.map(t => getBottleStock(size, t)).filter(Boolean);
+      if (candidates.length === 0) return null;
+      candidates.sort((a, b) => (b.currentQty || 0) - (a.currentQty || 0));
+      return candidates[0];
+    }
+
+    /* يرجع عدد الزجاجات اللي الزبون معاه فعلاً من إجمالي العدد المطلوب */
+    function getOwnBottleCount() {
+      if (!nbOwnBottle) return 0;
+      const qty = Math.max(1, parseInt(document.getElementById('nb-qty').value) || 1);
+      if (qty <= 1) return 1;
+      const inp = document.getElementById('nb-ownBottleCount');
+      let v = parseInt(inp ? inp.value : 1);
+      if (isNaN(v)) v = 0;
+      v = Math.max(0, Math.min(qty, v));
+      return v;
+    }
+
+
+    function renderSizeGrid() {
+      const grid = document.getElementById('sizeGrid');
+      const sizes = BOTTLE_SIZES.slice().sort((a, b) => a - b);
+      let html = sizes.map(s => {
+        const active = nbSelectedSize === s ? 'active' : '';
+        return `<div class="size-pill ${active}" onclick='pickBottleSize(${JSON.stringify(s)})'>${s} مل</div>`;
+      }).join('');
+      const marbleActive = nbSelectedSize === MARBLE_TYPE ? 'active' : '';
+      html += `<div class="size-pill ${marbleActive}" onclick="pickBottleSize('${MARBLE_TYPE}')">بلية</div>`;
+      html += `<div class="size-pill" id="ownBottleToggleBtn" onclick="toggleOwnBottle()" style="display:flex;align-items:center;justify-content:center;gap:4px;grid-column:span 3;"><span data-ic="bottle"></span> الزجاجة موجودة</div>`;
+      grid.innerHTML = html;
+      applyIcons();
+    }
+    function pickBottleSize(size) {
+      if (nbSelectedSize === size) {
+        nbSelectedSize = null;
+        nbSelectedType = null;
+        nbSelectedMarbleId = null;
+      } else {
+        nbSelectedSize = size;
+        nbSelectedType = null;
+        nbSelectedMarbleId = null;
+      }
+      renderSizeGrid();
+      renderTypeRow();
+      updateBottleSummary();
+    }
+    function hasVolumeSelected() {
+      if (typeof nbSelectedSize === 'number') return true;
+      if (nbSelectedSize === MARBLE_TYPE && nbSelectedMarbleId) return true;
+      return false;
+    }
+    function currentBottleStock() {
+      if (nbSelectedSize === MARBLE_TYPE) return DB.bottles.find(b => b.id === nbSelectedMarbleId) || null;
+      if (nbSelectedSize !== null && nbSelectedType) return getBottleStock(nbSelectedSize, nbSelectedType);
+      if (nbSelectedSize !== null && typeof nbSelectedSize === 'number' && nbOwnBottle) return autoPickBottleType(nbSelectedSize);
+      return null;
+    }
+    function renderTypeRow() {
+      const sec = document.getElementById('typeSection');
+      const row = document.getElementById('typeRow');
+      const titleEl = document.querySelector('#typeSection .section-head h2');
+      if (nbSelectedSize === null) { sec.style.display = 'none'; return; }
+      /* لما "الزجاجة موجودة" مفعّلة، مش محتاجين نوع الزجاجة إلا لو بلية (لأن اختيار البلية هو اللي بيحدد حجمها) */
+      if (nbOwnBottle && nbSelectedSize !== MARBLE_TYPE) { sec.style.display = 'none'; return; }
+      sec.style.display = 'block';
+      if (nbSelectedSize === MARBLE_TYPE) {
+        if (titleEl) titleEl.textContent = 'اختار زجاجة البلية';
+        const marbles = DB.bottles.filter(b => b.type === MARBLE_TYPE).sort((a, b) => Number(a.size) - Number(b.size));
+        if (marbles.length === 0) {
+          row.innerHTML = `<div style="font-size:12.5px; color:var(--muted);">مفيش مخزون بليات مسجل، ضيف من صفحة المخزون الأول</div>`;
+          return;
+        }
+        row.innerHTML = marbles.map(m => {
+          const has = m.currentQty > 0;
+          const active = nbSelectedMarbleId === m.id ? 'active' : '';
+          const disabled = has ? '' : 'disabled';
+          return `<div class="type-pill ${active} ${disabled}" onclick="${has ? `pickMarbleBottle('${m.id}')` : ''}">${fmt(m.size)} جم<small>${has ? fmt(m.price) + ' ج.م' : 'مفيش مخزون'}</small></div>`;
+        }).join('');
+        return;
+      }
+      if (titleEl) titleEl.textContent = 'نوع الزجاجة';
+      row.innerHTML = BOTTLE_TYPES.map(t => {
+        const stock = getBottleStock(nbSelectedSize, t);
+        const has = stock && stock.currentQty > 0;
+        const active = nbSelectedType === t ? 'active' : '';
+        const disabled = has ? '' : 'disabled';
+        return `<div class="type-pill ${active} ${disabled}" onclick="${has ? `pickBottleType('${t}')` : ''}">${t}${has ? '' : `<small>مفيش مخزون</small>`}</div>`;
+      }).join('');
+    }
+    function pickBottleType(type) {
+      nbSelectedType = type;
+      renderTypeRow();
+      updateBottleSummary();
+    }
+    function pickMarbleBottle(id) {
+      nbSelectedMarbleId = id;
+      nbSelectedType = MARBLE_TYPE;
+      renderTypeRow();
+      updateBottleSummary();
+    }
+
+    function renderOilSearchSuggest() {
+      const input = document.getElementById('oilSearchInput');
+      const q = input.value.trim();
+      const box = document.getElementById('oilSearchSuggest');
+      const rows = currentOilRows();
+      const source = currentOilsSource();
+      const already = rows.map(r => r.oilId);
+      const matches = source.filter(o => !already.includes(o.id) && (q === '' || o.name.includes(q)));
+      const unit = nbActiveTab === 'aging' ? 'مل' : 'جم';
+      if (matches.length === 0) {
+        box.innerHTML = `<div class="sg-empty">${source.length === 0 ? (nbActiveTab === 'aging' ? 'مفيش تعتيقات متوفرة حاليًا' : 'ضيف زيوت الأول من صفحة الزيوت') : `مفيش ${currentOilWord()} مطابقة`}</div>`;
+      } else {
+        box.innerHTML = matches.slice(0, 8).map(o => `<div class="sg-item" onclick='addOilPickRow(${JSON.stringify(o.id)})'>${o.name} <span style="color:var(--muted); font-size:12.5px;">(متبقي ${nbActiveTab === 'aging' ? fmtAlcohol(o.currentQty) : fmt(o.currentQty) + ' جم'})</span></div>`).join('');
+      }
+      box.style.display = 'block';
+    }
+    document.addEventListener('click', function (e) {
+      const box = document.getElementById('oilSearchSuggest');
+      const input = document.getElementById('oilSearchInput');
+      if (box && input && !box.contains(e.target) && e.target !== input) box.style.display = 'none';
+      const agedBox = document.getElementById('agedOilSearchSuggest');
+      const agedInput = document.getElementById('agedOilSearchInput');
+      if (agedBox && agedInput && !agedBox.contains(e.target) && e.target !== agedInput) agedBox.style.display = 'none';
+    });
+
+    function addOilPickRow(oilId) {
+      const source = currentOilsSource();
+      const oil = source.find(o => o.id === oilId);
+      if (!oil) return;
+      const rowId = uid();
+      const rows = currentOilRows();
+      rows.push({ rowId, oilId, name: oil.name, grams: 0 });
+      setCurrentOilRows(rows);
+      document.getElementById('oilSearchInput').value = '';
+      document.getElementById('oilSearchSuggest').style.display = 'none';
+      renderOilPickRows();
+      updateBottleSummary();
+    }
+    function renderOilPickRows() {
+      const wrap = document.getElementById('oilPickRows');
+      const rows = currentOilRows();
+      const source = currentOilsSource();
+      const unit = nbActiveTab === 'aging' ? 'مل' : 'جم';
+      wrap.innerHTML = rows.map(r => {
+        const oil = source.find(o => o.id === r.oilId);
+        return `<div class="oil-pick-row" id="row-${r.rowId}">
+      <div class="opr-name"><b>${r.name}</b><small>${oil ? 'متبقي ' + (nbActiveTab === 'aging' ? fmtAlcohol(oil.currentQty) : fmt(oil.currentQty) + ' جم') : ''}</small></div>
+      <div class="gram-input-wrap">
+        <input type="number" placeholder="0" inputmode="decimal" step="any" value="${r.grams || ''}" oninput="updateOilRowGrams('${r.rowId}', this.value)">
+        <span class="gram-suffix">${unit}</span>
+      </div>
+      <div class="rm" onclick="removeOilPickRow('${r.rowId}')">${ic('x')}</div>
+    </div>`;
+      }).join('');
+      applyIcons();
+    }
+    function updateOilRowGrams(rowId, val) {
+      const rows = currentOilRows();
+      const r = rows.find(x => x.rowId === rowId);
+      if (r) { r.grams = parseFloat(val) || 0; }
+      updateBottleSummary();
+    }
+    function removeOilPickRow(rowId) {
+      const rows = currentOilRows().filter(r => r.rowId !== rowId);
+      setCurrentOilRows(rows);
+      renderOilPickRows();
+      updateBottleSummary();
+    }
+
+    /* ============ AGED OILS IN BOTTLE/AGING TAB ============ */
+    function renderAgedOilSearchSuggest() {
+      const input = document.getElementById('agedOilSearchInput');
+      const q = input.value.trim();
+      const box = document.getElementById('agedOilSearchSuggest');
+      const already = agedBottleOilRows.map(r => r.oilId);
+      const matches = DB.agedOils.filter(o => !already.includes(o.id) && (q === '' || (o.name || '').includes(q)));
+      if (matches.length === 0) {
+        box.innerHTML = `<div class="sg-empty">${DB.agedOils.length === 0 ? 'مفيش تعتيقات متوفرة' : 'مفيش تعتيقات مطابقة'}</div>`;
+      } else {
+        box.innerHTML = matches.slice(0, 8).map(o => `<div class="sg-item" onclick='addAgedBottleOilRow(${JSON.stringify(o.id)})'>${o.name} <span style="color:var(--muted); font-size:12.5px;">(متبقي ${fmtAlcohol(o.currentQty)})</span></div>`).join('');
+      }
+      box.style.display = 'block';
+    }
+    function addAgedBottleOilRow(oilId) {
+      const oil = DB.agedOils.find(o => o.id === oilId);
+      if (!oil) return;
+      const rowId = uid();
+      agedBottleOilRows.push({ rowId, oilId, name: oil.name, grams: 0, _collection: 'agedOils', type: 'aged' });
+      document.getElementById('agedOilSearchInput').value = '';
+      document.getElementById('agedOilSearchSuggest').style.display = 'none';
+      renderAgedOilPickRows();
+      updateBottleSummary();
+    }
+    function renderAgedOilPickRows() {
+      const wrap = document.getElementById('agedOilPickRows');
+      wrap.innerHTML = agedBottleOilRows.map(r => {
+        const oil = DB.agedOils.find(o => o.id === r.oilId);
+        return `<div class="oil-pick-row" id="agedrow-${r.rowId}">
+      <div class="opr-name"><b>${r.name}</b><small>${oil ? 'متبقي ' + fmtAlcohol(oil.currentQty) : ''}</small></div>
+      <div class="gram-input-wrap">
+        <input type="number" placeholder="0" inputmode="decimal" step="any" value="${r.grams || ''}" oninput="updateAgedBottleOilGrams('${r.rowId}', this.value)">
+        <span class="gram-suffix">مل</span>
+      </div>
+      <div class="rm" onclick="removeAgedBottleOilRow('${r.rowId}')">${ic('x')}</div>
+    </div>`;
+      }).join('');
+      applyIcons();
+    }
+    function updateAgedBottleOilGrams(rowId, val) {
+      const r = agedBottleOilRows.find(x => x.rowId === rowId);
+      if (r) { r.grams = parseFloat(val) || 0; }
+      updateBottleSummary();
+    }
+    function removeAgedBottleOilRow(rowId) {
+      agedBottleOilRows = agedBottleOilRows.filter(r => r.rowId !== rowId);
+      renderAgedOilPickRows();
+      updateBottleSummary();
+    }
+
+    function computeAlcoholUsage() {
+      const totalOilGrams = currentOilRows().reduce((a, r) => a + (r.grams || 0), 0);
+      const totalAgedGrams = agedBottleOilRows.reduce((a, r) => a + (r.grams || 0), 0);
+      let vol = null;
+      if (typeof nbSelectedSize === 'number') vol = nbSelectedSize;
+      else if (nbSelectedSize === MARBLE_TYPE && nbSelectedMarbleId) {
+        const m = DB.bottles.find(b => b.id === nbSelectedMarbleId);
+        if (m) vol = Number(m.size);
+      }
+      if (vol === null) return 0;
+      return Math.max(0, vol - totalOilGrams - totalAgedGrams);
+    }
+
+    function updateBottleSummary() {
+      let oilsCost = 0;
+      const rows = currentOilRows();
+      const source = currentOilsSource();
+      let usedOilGrams = 0;
+      rows.forEach(r => {
+        const oil = source.find(o => o.id === r.oilId);
+        if (oil) oilsCost += (r.grams || 0) * oil.pricePerGram;
+        usedOilGrams += (r.grams || 0);
+      });
+      // Add aged oils cost
+      agedBottleOilRows.forEach(r => {
+        const oil = DB.agedOils.find(o => o.id === r.oilId);
+        if (oil) oilsCost += (r.grams || 0) * (oil.pricePerGram || 0);
+      });
+
+      const alcoholGrams = computeAlcoholUsage();
+      const alcoholPricePerGram = (DB.alcohol && DB.alcohol.pricePerGram) || 0;
+      const alcoholCost = alcoholGrams * alcoholPricePerGram;
+      const unit = nbActiveTab === 'aging' ? 'مل' : 'جم';
+      const alcBox = document.getElementById('alcoholAutoBox');
+      if (hasVolumeSelected() && (nbActiveTab === 'bottle' || nbActiveTab === 'aging')) {
+        alcBox.style.display = 'block';
+        document.getElementById('nb-usedOilLabel').textContent = nbActiveTab === 'aging' ? 'كمية التعتيق المستخدم' : 'كمية الزيت المستخدم';
+        document.getElementById('nb-usedOilQty').textContent = fmt(usedOilGrams) + ' ' + unit;
+      } else {
+        alcBox.style.display = 'none';
+      }
+
+      const titleEl = document.getElementById('oilsSectionTitle');
+      const labelEl = document.getElementById('oilSearchLabel');
+      if (titleEl) titleEl.textContent = nbActiveTab === 'aging' ? 'التعتيقات المستخدمة' : 'الزيوت المستخدمة';
+      if (labelEl) labelEl.textContent = nbActiveTab === 'aging' ? 'ابحث عن اسم التعتيقة وأضفها' : 'ابحث عن اسم الزيت وأضفه';
+
+      const bottleStock = currentBottleStock();
+      const bottleCostPerUnit = bottleStock ? bottleStock.price : 0;
+
+      const qty = Math.max(1, parseInt(document.getElementById('nb-qty').value) || 1);
+      const pricePerUnit = parseFloat(document.getElementById('nb-price').value) || 0;
+
+      // إظهار/إخفاء وضبط خانة "معاه كام زجاجة" حسب حالة الزرار وعدد الزجاجات
+      const ownWrap = document.getElementById('ownBottleCountWrap');
+      const ownLbl = document.getElementById('ownBottleQtyLbl');
+      if (nbOwnBottle && qty > 1) {
+        ownWrap.style.display = '';
+        ownLbl.textContent = arInt(qty);
+        const inp = document.getElementById('nb-ownBottleCount');
+        let v = parseInt(inp.value);
+        if (isNaN(v)) v = qty;
+        v = Math.max(0, Math.min(qty, v));
+        inp.max = qty;
+        inp.value = v;
+      } else {
+        ownWrap.style.display = 'none';
+      }
+
+      // إظهار/إخفاء زرار البيع بالجملة
+      const wholesaleWrap = document.getElementById('nbWholesaleWrap');
+      wholesaleWrap.style.display = 'block';
+      document.getElementById('nbWholesaleBtn').className = nbWholesaleMode ? 'btn btn-primary' : 'btn btn-outline';
+
+      const ownCount = getOwnBottleCount();
+      const boughtCount = qty - ownCount;
+
+      // إظهار/إخفاء اختيار نوع الزجاجة المطلوب شراءها
+      const boughtTypeWrap = document.getElementById('nbBoughtTypeWrap');
+      if (nbOwnBottle && boughtCount > 0) {
+        boughtTypeWrap.style.display = 'block';
+        document.getElementById('nbBoughtType-shape').className = nbBoughtBottleType === 'شكل' ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-outline';
+        document.getElementById('nbBoughtType-normal').className = nbBoughtBottleType === 'عادية' ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-outline';
+      } else {
+        boughtTypeWrap.style.display = 'none';
+      }
+
+      // حساب تكلفة الزجاجات المطلوب شراءها حسب النوع المختار
+      let boughtBottleCostPerUnit = bottleCostPerUnit;
+      if (nbOwnBottle && boughtCount > 0 && nbBoughtBottleType === 'شكل') {
+        const shapeStock = getBottleStock(nbSelectedSize, 'shape');
+        boughtBottleCostPerUnit = shapeStock ? shapeStock.price : bottleCostPerUnit;
+      }
+
+      const displayBottleCost = nbOwnBottle ? (boughtCount > 0 ? boughtBottleCostPerUnit : 0) : bottleCostPerUnit;
+
+      const perUnitBaseCost = oilsCost + alcoholCost;
+      const totalBottleCost = nbOwnBottle ? boughtBottleCostPerUnit * boughtCount : bottleCostPerUnit * boughtCount;
+      const totalCost = perUnitBaseCost * qty + totalBottleCost;
+      const totalPrice = pricePerUnit * qty;
+
+      document.getElementById('nb-oilsCost').textContent = fmt(oilsCost) + ' ج.م';
+      document.getElementById('nb-bottleCost').textContent = fmt(displayBottleCost) + ' ج.م';
+      document.getElementById('nb-qtyShow').textContent = arInt(qty);
+
+      document.getElementById('nb-cost').textContent = fmt(totalCost) + ' ج.م';
+      document.getElementById('nb-priceShow').textContent = fmt(totalPrice) + ' ج.م';
+      document.getElementById('nb-profit').textContent = fmt(totalPrice - totalCost) + ' ج.م';
+      document.getElementById('nb-profit').style.color = (totalPrice - totalCost) < 0 ? 'var(--red)' : 'var(--ok)';
+    }
+    document.getElementById('nb-price').addEventListener('input', updateBottleSummary);
+    document.getElementById('nb-qty').addEventListener('input', updateBottleSummary);
+
+    async function saveNewBottle() {
+      const name = document.getElementById('nb-name').value.trim();
+      const pricePerUnit = parseFloat(document.getElementById('nb-price').value);
+      const qty = Math.max(1, parseInt(document.getElementById('nb-qty').value) || 1);
+      const saleNotes = document.getElementById('nb-notes').value.trim();
+      const ownCount = getOwnBottleCount();
+      const boughtCount = qty - ownCount;
+      const isAging = nbActiveTab === 'aging';
+      const rows = currentOilRows();
+      const source = currentOilsSource();
+      const sourceCollection = isAging ? 'agedOils' : 'oils';
+      const itemWord = isAging ? 'التعتيقة' : 'الزيت';
+      if (nbSelectedSize === null) { toast('اختار حجم الزجاجة'); return; }
+      if (nbSelectedSize === MARBLE_TYPE && !nbSelectedMarbleId) { toast('اختار حجم زجاجة البلية'); return; }
+      if (nbSelectedSize !== MARBLE_TYPE && !nbOwnBottle && !nbSelectedType) { toast('اختار نوع الزجاجة'); return; }
+      if (isNaN(pricePerUnit) || pricePerUnit <= 0) { toast('اكتب سعر البيع'); return; }
+      if (rows.length === 0 && agedBottleOilRows.length === 0) { toast(`ضيف ${itemWord} واحد على الأقل جوا الزجاجة`); return; }
+
+      const bottleStock = currentBottleStock();
+      if (boughtCount > 0 && (!bottleStock || bottleStock.currentQty < boughtCount)) {
+        toast(`مافيش مخزون كافي من الزجاجة دي (محتاجة تخصم ${arInt(boughtCount)})، ضيف مخزون من صفحة المخزون`); return;
+      }
+
+      const usedOilsPerUnit = [];
+      let oilsCostPerUnit = 0;
+      for (const r of rows) {
+        const oil = source.find(o => o.id === r.oilId);
+        const grams = r.grams || 0;
+        if (!oil || grams <= 0) continue;
+        if (grams * qty > oil.currentQty) {
+          toast(`مافيش كمية كافية من "${oil.name}" للعدد المطلوب (متوفر ${isAging ? fmtAlcohol(oil.currentQty) : fmt(oil.currentQty) + 'جم'} فقط)`);
+          return;
+        }
+        usedOilsPerUnit.push({
+          oilId: oil.id === 'manual_alcohol' ? 'alcohol' : oil.id,
+          name: oil.name,
+          grams,
+          pricePerGram: oil.pricePerGram,
+          cost: grams * oil.pricePerGram,
+          type: oil.type,
+          _collection: oil._collection
+        });
+        oilsCostPerUnit += grams * oil.pricePerGram;
+      }
+      if (usedOilsPerUnit.length === 0 && agedBottleOilRows.length === 0) { toast(`ضيف كمية صحيحة لـ${itemWord} واحد على الأقل`); return; }
+
+      // Add aged oils cost to oilsCostPerUnit
+      agedBottleOilRows.forEach(r => {
+        const agedOil = DB.agedOils.find(o => o.id === r.oilId);
+        if (agedOil && r.grams > 0) {
+          oilsCostPerUnit += r.grams * (agedOil.pricePerGram || 0);
+        }
+      });
+
+      const alcoholGramsPerUnit = computeAlcoholUsage();
+      const alcoholPricePerGram = (DB.alcohol && DB.alcohol.pricePerGram) || 0;
+      if (alcoholGramsPerUnit > 0) {
+        if (!DB.alcohol || DB.alcohol.currentQty < alcoholGramsPerUnit * qty) {
+          toast('مافيش كحول كافي في المخزون للعدد المطلوب، جدد المخزون من صفحة المخزون'); return;
+        }
+      }
+      const alcoholCostPerUnit = alcoholGramsPerUnit * alcoholPricePerGram;
+      const bottleCostPerUnit = bottleStock ? bottleStock.price : 0;
+      const baseCostPerUnit = oilsCostPerUnit + alcoholCostPerUnit; // بدون تكلفة الزجاجة
+
+      // نرجع فورًا لواجهة سريعة ونستكمل الحفظ الحقيقي في الخلفية (حتى بدون نت)
+      const savedSize = bottleStock ? bottleStock.size : nbSelectedSize;
+      const savedType = bottleStock ? bottleStock.type : (nbSelectedType || 'زجاجة الزبون');
+      const savedWholesaleMode = nbWholesaleMode;
+      let msg = qty > 1 ? `تم بيع ${arInt(qty)} زجاجة` : 'تم بيع الزجاجة';
+      if (savedWholesaleMode) msg = 'تم البيع بالجملة';
+      if (ownCount > 0) msg += ` — ${arInt(ownCount)} منهم بزجاجة الزبون (متخصمش تمنها ولا من المخزون)`;
+      const creditData = getCreditFields();
+      if (creditData.isCredit) {
+        if (creditData.paidAmount === 0) {
+          msg = `تم البيع كالآجل — المتبقي ${fmt(creditData.remainingAmount)} ج.م (هتتضاف للمدفوعات الالآجلة)`;
+        } else {
+          msg = `تم البيع — مدفوع ${fmt(creditData.paidAmount)} ج.م والباقي الآجل ${fmt(creditData.remainingAmount)} ج.م`;
+        }
+      }
+      toast(msg);
+      const agedBottleSnapshot = [...agedBottleOilRows];
+      resetBottleForm();
+      resetCreditModes();
+      goScreen('dashboard');
+
+      try {
+        const batch = db.batch();
+        let totalAlcoholToDeduct = alcoholGramsPerUnit * qty;
+        usedOilsPerUnit.forEach(u => {
+          const collectionName = u._collection || sourceCollection;
+          if (u.oilId === 'alcohol') {
+            totalAlcoholToDeduct += u.grams * qty;
+          } else {
+            const oil = source.find(o => o.id === u.oilId);
+            batch.update(db.collection(collectionName).doc(u.oilId), { currentQty: oil.currentQty - u.grams * qty });
+          }
+        });
+        if (boughtCount > 0) {
+          batch.update(db.collection('bottles').doc(bottleStock.id), { currentQty: bottleStock.currentQty - boughtCount });
+        }
+        if (totalAlcoholToDeduct > 0 && DB.alcohol) {
+          batch.update(db.collection('meta').doc('alcohol'), { currentQty: DB.alcohol.currentQty - totalAlcoholToDeduct });
+        }
+        agedBottleSnapshot.forEach(r => {
+          const agedOil = DB.agedOils.find(o => o.id === r.oilId);
+          if (agedOil && r.grams > 0) {
+            batch.update(db.collection('agedOils').doc(r.oilId), { currentQty: (agedOil.currentQty || 0) - r.grams * qty });
+          }
+        });
+        const oilsArrPerUnit = usedOilsPerUnit.map(u => {
+          const { _collection, ...rest } = u;
+          return rest;
+        });
+        if (alcoholGramsPerUnit > 0) {
+          oilsArrPerUnit.push({ oilId: 'alcohol', name: 'كحول', grams: alcoholGramsPerUnit, pricePerGram: alcoholPricePerGram, cost: alcoholCostPerUnit, type: 'alcohol' });
+        }
+        agedBottleSnapshot.forEach(r => {
+          const agedOil = DB.agedOils.find(o => o.id === r.oilId);
+          if (agedOil && r.grams > 0) {
+            oilsArrPerUnit.push({ oilId: r.oilId, name: r.name, grams: r.grams, pricePerGram: agedOil.pricePerGram || 0, cost: r.grams * (agedOil.pricePerGram || 0), type: 'aged', _collection: 'agedOils' });
+          }
+        });
+        // أول (ownCount) زجاجة بزجاجة الزبون نفسه: من غير تكلفة زجاجة ولا خصم من المخزون
+        const saleColl = savedWholesaleMode ? 'wholesaleSales' : 'sales';
+        const totalUnits = ownCount + boughtCount;
+        const perUnitPaid = totalUnits > 0 ? creditData.paidAmount / totalUnits : 0;
+        const perUnitRemaining = totalUnits > 0 ? creditData.remainingAmount / totalUnits : 0;
+        if (savedWholesaleMode) {
+          const totalQty = ownCount + boughtCount;
+          const totalRevenue = totalQty * pricePerUnit;
+          const totalCost = (ownCount * baseCostPerUnit) + (boughtCount * (baseCostPerUnit + bottleCostPerUnit));
+          const saleRef = db.collection(saleColl).doc();
+          batch.set(saleRef, {
+            ts: Date.now(), date: todayStr(),
+            name, size: savedSize, bottleType: savedType,
+            soldBy: ROLE, workerId: currentWorker ? currentWorker.id : null, workerName: currentWorker ? currentWorker.name : null, kind: 'bottle', type: 'bottle',
+            qty: totalQty, price: totalRevenue, unitPrice: pricePerUnit, total: totalRevenue,
+            cost: totalCost, profit: totalRevenue - totalCost,
+            oils: oilsArrPerUnit, notes: saleNotes,
+            isCredit: creditData.isCredit, paidAmount: creditData.paidAmount, remainingAmount: creditData.remainingAmount,
+            isWholesale: true
+          });
+        } else {
+          // أول (ownCount) زجاجة بزجاجة الزبون نفسه: من غير تكلفة زجاجة ولا خصم من المخزون
+          for (let i = 0; i < ownCount; i++) {
+            const saleRef = db.collection(saleColl).doc();
+            const cost = baseCostPerUnit;
+            const isLastOwn = (i === ownCount - 1) && (boughtCount === 0);
+            const roundPaid = isLastOwn ? creditData.paidAmount - Math.round(perUnitPaid * (totalUnits - 1)) : Math.round(perUnitPaid);
+            const roundRemaining = isLastOwn ? creditData.remainingAmount - Math.round(perUnitRemaining * (totalUnits - 1)) : Math.round(perUnitRemaining);
+            batch.set(saleRef, {
+              ts: Date.now(), date: todayStr(),
+              name, size: savedSize, bottleType: savedType, bottlePrice: 0, customerOwnBottle: true,
+              price: pricePerUnit, cost, profit: pricePerUnit - cost, oils: oilsArrPerUnit, soldBy: ROLE, workerId: currentWorker ? currentWorker.id : null, workerName: currentWorker ? currentWorker.name : null, kind: 'bottle',
+              qty: 1, total: pricePerUnit, unitPrice: pricePerUnit, notes: saleNotes,
+              isCredit: creditData.isCredit, paidAmount: roundPaid, remainingAmount: roundRemaining
+            });
+          }
+          // باقي الزجاجات من مخزون المحل: بتكلفة الزجاجة كاملة
+          for (let i = 0; i < boughtCount; i++) {
+            const saleRef = db.collection(saleColl).doc();
+            const cost = baseCostPerUnit + bottleCostPerUnit;
+            const isLastBought = (i === boughtCount - 1);
+            const roundPaid = isLastBought ? creditData.paidAmount - Math.round(perUnitPaid * (totalUnits - 1)) : Math.round(perUnitPaid);
+            const roundRemaining = isLastBought ? creditData.remainingAmount - Math.round(perUnitRemaining * (totalUnits - 1)) : Math.round(perUnitRemaining);
+            batch.set(saleRef, {
+              ts: Date.now(), date: todayStr(),
+              name, size: savedSize, bottleType: savedType, bottlePrice: bottleCostPerUnit, customerOwnBottle: false,
+              price: pricePerUnit, cost, profit: pricePerUnit - cost, oils: oilsArrPerUnit, soldBy: ROLE, workerId: currentWorker ? currentWorker.id : null, workerName: currentWorker ? currentWorker.name : null, kind: 'bottle',
+              qty: 1, total: pricePerUnit, unitPrice: pricePerUnit, notes: saleNotes,
+              isCredit: creditData.isCredit, paidAmount: roundPaid, remainingAmount: roundRemaining
+            });
+          }
+        }
+        await batch.commit();
+        db.collection('notifications').add({
+          ts: Date.now(), read: false,
+          title: 'بيع زجاجة — ' + (currentWorker ? currentWorker.name : 'العامل'),
+          body: (currentWorker ? currentWorker.name : 'العامل') + ' باع ' + name + ' — السعر: ' + fmt(pricePerUnit) + ' ج.م' + (creditData.isCredit ? ' (الآجل)' : '')
+        }).catch(() => { });
+      } catch (err) {
+        toast('حصل خطأ في الحفظ، حاول تاني');
+      }
+    }
+
+    /* ============ NEW BOTTLE SCREEN: TAB SWITCH (تركيب زجاجة / منتج جاهز) ============ */
+    let nbActiveTab = 'bottle';
+    let nbSelectedOther = null; // {id, name, price}
+    let nbSelectedReadyProduct = null; // {id, name, price}
+
+    /* ============ CREDIT (الآجل) MODE ============ */
+    let isCreditMode = false;
+    let isCreditModeOther = false;
+    let isCreditModeRP = false;
+
+    /* ============ WHOLESALE (بالجملة) MODE ============ */
+    let nbWholesaleMode = false;
+    let otherWholesaleMode = false;
+    let rpWholesaleMode = false;
+
+    function toggleWholesaleMode() {
+      nbWholesaleMode = !nbWholesaleMode;
+      const btn = document.getElementById('nbWholesaleBtn');
+      btn.classList.toggle('btn-primary', nbWholesaleMode);
+      btn.classList.toggle('btn-outline', !nbWholesaleMode);
+      const priceLabel = document.getElementById('nbPriceLabel');
+      priceLabel.textContent = nbWholesaleMode ? 'سعر البيع بالجملة للقطعة (ج.م)' : 'سعر البيع (ج.م)';
+      updateBottleSummary();
+    }
+
+    function toggleOtherWholesaleMode() {
+      otherWholesaleMode = !otherWholesaleMode;
+      const btn = document.getElementById('otherWholesaleBtn');
+      btn.classList.toggle('btn-primary', otherWholesaleMode);
+      btn.classList.toggle('btn-outline', !otherWholesaleMode);
+    }
+
+    function toggleRPWholesaleMode() {
+      rpWholesaleMode = !rpWholesaleMode;
+      const btn = document.getElementById('rpWholesaleBtn');
+      btn.classList.toggle('btn-primary', rpWholesaleMode);
+      btn.classList.toggle('btn-outline', !rpWholesaleMode);
+    }
+
+    function toggleCreditMode() {
+      isCreditMode = !isCreditMode;
+      const btn = document.getElementById('creditToggleBtn');
+      const wrap = document.getElementById('creditPaidWrap');
+      btn.className = 'btn ' + (isCreditMode ? 'btn-accent' : 'btn-outline');
+      btn.innerHTML = isCreditMode ? '<span data-ic="check"></span> آجل (مفعّل)' : '<span data-ic="receipt"></span> آجل';
+      wrap.style.display = isCreditMode ? '' : 'none';
+      if (isCreditMode) {
+        document.getElementById('nb-creditPaid').value = '';
+        document.getElementById('nb-creditRemaining').textContent = '0';
+      }
+      applyIcons();
+    }
+
+    function updateCreditSummary() {
+      const price = parseFloat(document.getElementById('nb-price').value) || 0;
+      const paid = parseFloat(document.getElementById('nb-creditPaid').value) || 0;
+      const remaining = Math.max(0, price - paid);
+      document.getElementById('nb-creditRemaining').textContent = fmt(remaining);
+    }
+
+    function toggleCreditModeOther() {
+      isCreditModeOther = !isCreditModeOther;
+      const btn = document.getElementById('otherCreditBtn');
+      const wrap = document.getElementById('otherCreditPaidWrap');
+      btn.className = 'btn ' + (isCreditModeOther ? 'btn-accent' : 'btn-outline');
+      btn.innerHTML = isCreditModeOther ? '<span data-ic="check"></span> آجل (مفعّل)' : '<span data-ic="receipt"></span> آجل';
+      wrap.style.display = isCreditModeOther ? '' : 'none';
+      if (isCreditModeOther) {
+        document.getElementById('nbo-creditPaid').value = '';
+        document.getElementById('nbo-creditRemaining').textContent = '0';
+      }
+      applyIcons();
+    }
+
+    function updateCreditSummaryOther() {
+      const qty = Math.max(1, parseInt(document.getElementById('nbo-qty').value) || 1);
+      const price = parseFloat(document.getElementById('nbo-price').value) || 0;
+      const paid = parseFloat(document.getElementById('nbo-creditPaid').value) || 0;
+      const remaining = Math.max(0, qty * price - paid);
+      document.getElementById('nbo-creditRemaining').textContent = fmt(remaining);
+    }
+
+    function toggleCreditModeRP() {
+      isCreditModeRP = !isCreditModeRP;
+      const btn = document.getElementById('rpCreditBtn');
+      const wrap = document.getElementById('rpCreditPaidWrap');
+      btn.className = 'btn ' + (isCreditModeRP ? 'btn-accent' : 'btn-outline');
+      btn.innerHTML = isCreditModeRP ? '<span data-ic="check"></span> آجل (مفعّل)' : '<span data-ic="receipt"></span> آجل';
+      wrap.style.display = isCreditModeRP ? '' : 'none';
+      if (isCreditModeRP) {
+        document.getElementById('nbo-rp-creditPaid').value = '';
+        document.getElementById('nbo-rp-creditRemaining').textContent = '0';
+      }
+      applyIcons();
+    }
+
+    function updateCreditSummaryRP() {
+      const qty = Math.max(1, parseInt(document.getElementById('nbo-rp-qty').value) || 1);
+      const price = parseFloat(document.getElementById('nbo-rp-price').value) || 0;
+      const paid = parseFloat(document.getElementById('nbo-rp-creditPaid').value) || 0;
+      const remaining = Math.max(0, qty * price - paid);
+      document.getElementById('nbo-rp-creditRemaining').textContent = fmt(remaining);
+    }
+
+    function resetCreditModes() {
+      isCreditMode = false;
+      isCreditModeOther = false;
+      isCreditModeRP = false;
+      nbWholesaleMode = false;
+      otherWholesaleMode = false;
+      rpWholesaleMode = false;
+    }
+
+    function getCreditFields() {
+      if (isCreditMode) {
+        const qty = Math.max(1, parseInt(document.getElementById('nb-qty').value) || 1);
+        const price = parseFloat(document.getElementById('nb-price').value) || 0;
+        const paid = parseFloat(document.getElementById('nb-creditPaid').value) || 0;
+        return { isCredit: true, paidAmount: paid, remainingAmount: Math.max(0, (qty * price) - paid) };
+      }
+      if (isCreditModeOther) {
+        const qty = Math.max(1, parseInt(document.getElementById('nbo-qty').value) || 1);
+        const price = parseFloat(document.getElementById('nbo-price').value) || 0;
+        const paid = parseFloat(document.getElementById('nbo-creditPaid').value) || 0;
+        return { isCredit: true, paidAmount: paid, remainingAmount: Math.max(0, qty * price - paid) };
+      }
+      if (isCreditModeRP) {
+        const qty = Math.max(1, parseInt(document.getElementById('nbo-rp-qty').value) || 1);
+        const price = parseFloat(document.getElementById('nbo-rp-price').value) || 0;
+        const paid = parseFloat(document.getElementById('nbo-rp-creditPaid').value) || 0;
+        return { isCredit: true, paidAmount: paid, remainingAmount: Math.max(0, qty * price - paid) };
+      }
+      return { isCredit: false, paidAmount: 0, remainingAmount: 0 };
+    }
+
+
+    function switchNewBottleTab(tab) {
+      if (tab === 'aging') tab = 'bottle';
+      nbActiveTab = tab;
+      resetCreditModes();
+      document.getElementById('creditToggleBtn').className = 'btn btn-outline';
+      document.getElementById('creditToggleBtn').innerHTML = '<span data-ic="receipt"></span> آجل';
+      document.getElementById('creditPaidWrap').style.display = 'none';
+      document.getElementById('otherCreditBtn').className = 'btn btn-outline';
+      document.getElementById('otherCreditBtn').innerHTML = '<span data-ic="receipt"></span> آجل';
+      document.getElementById('otherCreditPaidWrap').style.display = 'none';
+      document.getElementById('rpCreditBtn').className = 'btn btn-outline';
+      document.getElementById('rpCreditBtn').innerHTML = '<span data-ic="receipt"></span> آجل';
+      document.getElementById('rpCreditPaidWrap').style.display = 'none';
+      document.getElementById('otherWholesaleBtn').className = 'btn btn-outline';
+      document.getElementById('rpWholesaleBtn').className = 'btn btn-outline';
+      document.getElementById('nbWholesaleBtn').className = 'btn btn-outline';
+      document.getElementById('nb-bottleTab').style.display = (tab === 'bottle' || tab === 'aging') ? 'block' : 'none';
+      document.getElementById('nb-otherTab').style.display = tab === 'other' ? 'block' : 'none';
+      document.getElementById('nb-readyproductTab').style.display = tab === 'readyproduct' ? 'block' : 'none';
+      document.getElementById('agedOilsSection').style.display = (tab === 'bottle' || tab === 'aging') ? 'block' : 'none';
+      document.getElementById('nbTabBtn-bottle').className = 'btn btn-sm ' + (tab === 'bottle' ? 'btn-primary' : 'btn-outline');
+      document.getElementById('nbTabBtn-other').className = 'btn btn-sm ' + (tab === 'other' ? 'btn-primary' : 'btn-outline');
+      document.getElementById('nbTabBtn-readyproduct').className = 'btn btn-sm ' + (tab === 'readyproduct' ? 'btn-primary' : 'btn-outline');
+      document.getElementById('oilSearchInput').value = '';
+      document.getElementById('oilSearchSuggest').style.display = 'none';
+      document.getElementById('agedOilSearchInput').value = '';
+      document.getElementById('agedOilSearchSuggest').style.display = 'none';
+      renderOilPickRows();
+      renderAgedOilPickRows();
+      updateBottleSummary();
+      applyIcons();
+      if (tab === 'other') { renderOtherSearchSuggest(); }
+    }
+
+    function resetOtherSaleForm() {
+      nbSelectedOther = null;
+      const searchInput = document.getElementById('otherSearchInput');
+      if (searchInput) searchInput.value = '';
+      const suggest = document.getElementById('otherSearchSuggest');
+      if (suggest) suggest.style.display = 'none';
+      const pickWrap = document.getElementById('otherPickWrap');
+      if (pickWrap) pickWrap.innerHTML = '';
+      document.getElementById('nbo-qty').value = 1;
+      document.getElementById('nbo-price').value = '';
+      document.getElementById('nbo-notes').value = '';
+      document.getElementById('otherQtyWrap').style.display = 'none';
+      document.getElementById('otherPriceWrap').style.display = 'none';
+      document.getElementById('otherSummaryBox').style.display = 'none';
+      document.getElementById('otherCreditWrap').style.display = 'none';
+      document.getElementById('otherWholesaleWrap').style.display = 'none';
+      document.getElementById('otherCreditPaidWrap').style.display = 'none';
+      document.getElementById('otherNotesWrap').style.display = 'none';
+      document.getElementById('otherSaveBtn').style.display = 'none';
+    }
+
+    function renderOtherSearchSuggest() {
+      const input = document.getElementById('otherSearchInput');
+      const q = input.value.trim();
+      const box = document.getElementById('otherSearchSuggest');
+      const matches = DB.others.filter(o => q === '' || o.name.includes(q));
+      if (matches.length === 0) {
+        box.innerHTML = `<div class="sg-empty">${DB.others.length === 0 ? 'ضيف منتجات جاهزة الأول من صفحة المخزون (أخرى)' : 'مفيش منتجات مطابقة'}</div>`;
+      } else {
+        box.innerHTML = matches.slice(0, 8).map(o => {
+          const qtyTxt = (o.currentQty !== undefined && o.currentQty !== null) ? `متبقي ${fmt(o.currentQty)} — ` : '';
+          return `<div class="sg-item" onclick='pickOtherProduct(${JSON.stringify(o.id)})'>${o.name} <span style="color:var(--muted); font-size:12.5px;">(${qtyTxt}${fmt(o.price)} ج.م)</span></div>`;
+        }).join('');
+      }
+      box.style.display = 'block';
+    }
+    document.addEventListener('click', function (e) {
+      const box = document.getElementById('otherSearchSuggest');
+      const input = document.getElementById('otherSearchInput');
+      if (box && input && !box.contains(e.target) && e.target !== input) box.style.display = 'none';
+    });
+
+    function pickOtherProduct(id) {
+      const o = DB.others.find(x => x.id === id);
+      if (!o) return;
+      nbSelectedOther = { id: o.id, name: o.name, price: o.price };
+      document.getElementById('otherSearchInput').value = '';
+      document.getElementById('otherSearchSuggest').style.display = 'none';
+      const hasQty = o.currentQty !== undefined && o.currentQty !== null;
+      document.getElementById('otherPickWrap').innerHTML = `
+    <div class="oil-pick-row">
+      <div class="opr-name"><b>${o.name}</b><small>${fmt(o.price)} ج.م / الوحدة${hasQty ? ' — متبقي ' + fmt(o.currentQty) : ''}</small></div>
+      <div class="rm" onclick="resetOtherSaleForm()">${ic('x')}</div>
+    </div>`;
+      applyIcons();
+      document.getElementById('nbo-price').value = o.price;
+      document.getElementById('nbo-qty').value = 1;
+      document.getElementById('otherQtyWrap').style.display = 'block';
+      document.getElementById('otherPriceWrap').style.display = 'block';
+      document.getElementById('otherSummaryBox').style.display = 'block';
+      document.getElementById('otherCreditWrap').style.display = 'block';
+      document.getElementById('otherWholesaleWrap').style.display = 'block';
+      document.getElementById('otherNotesWrap').style.display = 'block';
+      document.getElementById('otherSaveBtn').style.display = 'block';
+      updateOtherSaleSummary();
+    }
+
+    function updateOtherSaleSummary() {
+      if (!nbSelectedOther) return;
+      const qty = Math.max(1, parseInt(document.getElementById('nbo-qty').value) || 1);
+      const unitPrice = parseFloat(document.getElementById('nbo-price').value);
+      document.getElementById('nbo-total').textContent = fmt(qty * (isNaN(unitPrice) ? 0 : unitPrice)) + ' ج.م';
+    }
+
+    async function saveOtherSale() {
+      if (!nbSelectedOther) { toast('اختار المنتج الأول'); return; }
+      const qty = Math.max(1, parseInt(document.getElementById('nbo-qty').value) || 1);
+      const unitPrice = parseFloat(document.getElementById('nbo-price').value);
+      const saleNotes = document.getElementById('nbo-notes').value.trim();
+      if (isNaN(unitPrice) || unitPrice < 0) { toast('سعر المنتج غير صحيح'); return; }
+      const stockProduct = DB.others.find(x => x.id === nbSelectedOther.id);
+      const hasQty = stockProduct && stockProduct.currentQty !== undefined && stockProduct.currentQty !== null;
+      if (hasQty && qty > stockProduct.currentQty) {
+        toast(`مافيش كمية كافية من "${stockProduct.name}" (متوفر ${fmt(stockProduct.currentQty)} فقط)`); return;
+      }
+      const total = qty * unitPrice;
+      const productName = nbSelectedOther.name;
+      const productId = nbSelectedOther.id;
+      const creditData = getCreditFields();
+      const savedWholesaleMode = otherWholesaleMode;
+      let msg = savedWholesaleMode ? 'تم البيع بالجملة' : 'تم بيع المنتج';
+      if (creditData.isCredit) {
+        if (creditData.paidAmount === 0) {
+          msg = `تم البيع كالآجل — المتبقي ${fmt(creditData.remainingAmount)} ج.م`;
+        } else {
+          msg = `تم البيع — مدفوع ${fmt(creditData.paidAmount)} ج.م والباقي الآجل ${fmt(creditData.remainingAmount)} ج.م`;
+        }
+      }
+      toast(msg);
+      resetOtherSaleForm();
+      resetCreditModes();
+      goScreen('dashboard');
+      try {
+        const saleColl = savedWholesaleMode ? 'wholesaleSales' : 'sales';
+        await db.collection(saleColl).add({
+          ts: Date.now(), date: todayStr(),
+          kind: 'other', type: 'other', name: productName, itemId: productId, qty,
+          price: total, unitPrice: unitPrice, total,
+          cost: (stockProduct.costPrice || 0) * qty, profit: total - ((stockProduct.costPrice || 0) * qty),
+          soldBy: ROLE, workerId: currentWorker ? currentWorker.id : null, workerName: currentWorker ? currentWorker.name : null, notes: saleNotes,
+          isCredit: creditData.isCredit, paidAmount: creditData.paidAmount, remainingAmount: creditData.remainingAmount,
+          isWholesale: savedWholesaleMode
+        });
+        if (hasQty) {
+          await db.collection('others').doc(productId).update({ currentQty: stockProduct.currentQty - qty });
+        }
+        db.collection('notifications').add({
+          ts: Date.now(), read: false,
+          title: 'بيع منتج — ' + (currentWorker ? currentWorker.name : 'العامل'),
+          body: (currentWorker ? currentWorker.name : 'العامل') + ' باع ' + productName + ' × ' + arInt(qty) + ' — السعر: ' + fmt(total) + ' ج.م' + (creditData.isCredit ? ' (الآجل)' : '')
+        }).catch(() => { });
+      } catch (err) {
+        toast('حصل خطأ في الحفظ، حاول تاني');
+      }
+    }
+
+    function resetReadyProductSaleForm() {
+      nbSelectedReadyProduct = null;
+      const searchInput = document.getElementById('rpSearchInput');
+      if (searchInput) searchInput.value = '';
+      const suggest = document.getElementById('rpSearchSuggest');
+      if (suggest) suggest.style.display = 'none';
+      const pickWrap = document.getElementById('rpPickWrap');
+      if (pickWrap) pickWrap.innerHTML = '';
+      document.getElementById('nbo-rp-qty').value = 1;
+      document.getElementById('nbo-rp-price').value = '';
+      document.getElementById('nbo-rp-notes').value = '';
+      document.getElementById('rpQtyWrap').style.display = 'none';
+      document.getElementById('rpPriceWrap').style.display = 'none';
+      document.getElementById('rpSummaryBox').style.display = 'none';
+      document.getElementById('rpCreditWrap').style.display = 'none';
+      document.getElementById('rpWholesaleWrap').style.display = 'none';
+      document.getElementById('rpCreditPaidWrap').style.display = 'none';
+      document.getElementById('rpNotesWrap').style.display = 'none';
+      document.getElementById('rpSaveBtn').style.display = 'none';
+    }
+
+    function renderReadyProductSearchSuggest() {
+      const input = document.getElementById('rpSearchInput');
+      const q = input.value.trim();
+      const box = document.getElementById('rpSearchSuggest');
+      const matches = DB.readyProducts.filter(o => q === '' || o.name.includes(q));
+      if (matches.length === 0) {
+        box.innerHTML = `<div class="sg-empty">${DB.readyProducts.length === 0 ? 'ضيف منتجات جاهزة الأول من صفحة المخزون (منتجات جاهزة)' : 'مفيش منتجات مطابقة'}</div>`;
+      } else {
+        box.innerHTML = matches.slice(0, 8).map(o => {
+          const qtyTxt = (o.currentQty !== undefined && o.currentQty !== null) ? `متبقي ${fmt(o.currentQty)} — ` : '';
+          return `<div class="sg-item" onclick='pickReadyProduct(${JSON.stringify(o.id)})'>${o.name} <span style="color:var(--muted); font-size:12.5px;">(${qtyTxt}${fmt(o.price)} ج.م)</span></div>`;
+        }).join('');
+      }
+      box.style.display = 'block';
+    }
+
+    function pickReadyProduct(id) {
+      const item = DB.readyProducts.find(o => o.id === id);
+      if (!item) return;
+      nbSelectedReadyProduct = { id: item.id, name: item.name, price: item.price };
+      document.getElementById('rpSearchInput').value = item.name;
+      document.getElementById('rpSearchSuggest').style.display = 'none';
+      document.getElementById('rpPickWrap').innerHTML = `<div class="card" style="margin-top:10px; border:1px solid var(--accent);">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <div><b>${item.name}</b><div style="font-size:13px; color:var(--muted);">${item.currentQty !== undefined ? 'متبقي: ' + fmt(item.currentQty) : ''} — سعر البيع: ${fmt(item.price)} ج.م</div></div>
+      <span data-ic="check" style="color:var(--accent); font-size:20px;"></span>
+    </div>
+  </div>`;
+      document.getElementById('rpQtyWrap').style.display = '';
+      document.getElementById('nbo-rp-price').value = item.price || '';
+      document.getElementById('rpPriceWrap').style.display = '';
+      document.getElementById('rpCreditWrap').style.display = '';
+      document.getElementById('rpWholesaleWrap').style.display = '';
+      document.getElementById('rpNotesWrap').style.display = '';
+      document.getElementById('rpSaveBtn').style.display = '';
+      document.getElementById('rpSummaryBox').style.display = '';
+      updateReadyProductSaleSummary();
+      applyIcons();
+    }
+
+    function updateReadyProductSaleSummary() {
+      const qty = Math.max(1, parseInt(document.getElementById('nbo-rp-qty').value) || 1);
+      const price = parseFloat(document.getElementById('nbo-rp-price').value) || 0;
+      document.getElementById('nbo-rp-total').textContent = fmt(qty * price) + ' ج.م';
+    }
+
+    async function saveReadyProductSale() {
+      if (!nbSelectedReadyProduct) { toast('اختار المنتج الأول'); return; }
+      const qty = Math.max(1, parseInt(document.getElementById('nbo-rp-qty').value) || 1);
+      const unitPrice = parseFloat(document.getElementById('nbo-rp-price').value);
+      const saleNotes = document.getElementById('nbo-rp-notes').value.trim();
+      if (isNaN(unitPrice) || unitPrice < 0) { toast('سعر المنتج غير صحيح'); return; }
+      const stockProduct = DB.readyProducts.find(x => x.id === nbSelectedReadyProduct.id);
+      const hasQty = stockProduct && stockProduct.currentQty !== undefined && stockProduct.currentQty !== null;
+      if (hasQty && qty > stockProduct.currentQty) {
+        toast(`مافيش كمية كافية من "${stockProduct.name}" (متوفر ${fmt(stockProduct.currentQty)} فقط)`); return;
+      }
+      const total = qty * unitPrice;
+      const productName = nbSelectedReadyProduct.name;
+      const productId = nbSelectedReadyProduct.id;
+      const creditData = getCreditFields();
+      const savedWholesaleMode = rpWholesaleMode;
+      let msg = savedWholesaleMode ? 'تم البيع بالجملة' : 'تم بيع المنتج';
+      if (creditData.isCredit) {
+        if (creditData.paidAmount === 0) {
+          msg = `تم البيع كالآجل — المتبقي ${fmt(creditData.remainingAmount)} ج.م`;
+        } else {
+          msg = `تم البيع — مدفوع ${fmt(creditData.paidAmount)} ج.م والباقي الآجل ${fmt(creditData.remainingAmount)} ج.م`;
+        }
+      }
+      toast(msg);
+      resetReadyProductSaleForm();
+      resetCreditModes();
+      goScreen('dashboard');
+      try {
+        const saleColl = savedWholesaleMode ? 'wholesaleSales' : 'sales';
+        await db.collection(saleColl).add({
+          ts: Date.now(), date: todayStr(),
+          kind: 'readyproduct', type: 'readyproduct', name: productName, itemId: productId, qty,
+          price: total, unitPrice: unitPrice, total,
+          cost: (stockProduct.costPrice || 0) * qty, profit: total - ((stockProduct.costPrice || 0) * qty),
+          soldBy: ROLE, workerId: currentWorker ? currentWorker.id : null, workerName: currentWorker ? currentWorker.name : null, notes: saleNotes,
+          isCredit: creditData.isCredit, paidAmount: creditData.paidAmount, remainingAmount: creditData.remainingAmount,
+          isWholesale: savedWholesaleMode
+        });
+        if (hasQty) {
+          await db.collection('readyProducts').doc(productId).update({ currentQty: stockProduct.currentQty - qty });
+        }
+        db.collection('notifications').add({
+          ts: Date.now(), read: false,
+          title: 'بيع منتج جاهز — ' + (currentWorker ? currentWorker.name : 'العامل'),
+          body: (currentWorker ? currentWorker.name : 'العامل') + ' باع ' + productName + ' × ' + arInt(qty) + ' — السعر: ' + fmt(total) + ' ج.م' + (creditData.isCredit ? ' (الآجل)' : '')
+        }).catch(() => { });
+      } catch (err) {
+        toast('حصل خطأ في الحفظ، حاول تاني');
+      }
+    }
+
+    /* ============ INVOICES (الفواتير): months -> days -> day detail modal ============ */
+    function arMonthLabel(ym) {
+      const [y, m] = ym.split('-').map(Number);
+      const d = new Date(y, m - 1, 1);
+      return d.toLocaleDateString('ar-EG', { month: 'long', year: 'numeric', numberingSystem: 'arab' });
+    }
+    function arDayLabel(ymd) {
+      const d = new Date(ymd);
+      return d.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', numberingSystem: 'arab' });
+    }
+
+    /* ============ SETTINGS / EXTRA BACKUP ============ */
+    function exportData() {
+      const blob = new Blob([JSON.stringify(DB, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const stamp = new Date().toISOString().slice(0, 16).replace(/[-T:]/g, '');
+      a.href = url; a.download = `rashet-barfan-backup-${stamp}.json`;
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+      toast('تم تصدير نسخة احتياطية إضافية');
+    }
+    function handleRestoreFile(event) {
+      const file = event.target.files && event.target.files[0];
+      event.target.value = '';
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        let data;
+        try { data = JSON.parse(reader.result); }
+        catch (e) { toast('الملف ده مش نسخة احتياطية صحيحة (JSON غلط)'); return; }
+        if (!data || (!data.oils && !data.sales && !data.bottles && !data.alcohol && !data.others && !data.readyProducts)) {
+          toast('الملف ده مش نسخة احتياطية صحيحة'); return;
+        }
+        showConfirm(
+          'هيتم استرجاع البيانات من الملف ده وإضافتها/تحديثها في قاعدة البيانات الحالية. متأكد إنك عايز تكمل؟',
+          () => importData(data),
+          'استعادة نسخة احتياطية'
+        );
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
+    async function importData(data) {
+      toast('جاري استرجاع البيانات...');
+      try {
+        const batch = db.batch();
+        (data.oils || []).forEach(o => {
+          const { id, ...rest } = o;
+          const ref = id ? db.collection('oils').doc(id) : db.collection('oils').doc();
+          batch.set(ref, rest, { merge: true });
+        });
+        (data.sales || []).forEach(s => {
+          const { id, ...rest } = s;
+          const ref = id ? db.collection('sales').doc(id) : db.collection('sales').doc();
+          batch.set(ref, rest, { merge: true });
+        });
+        (data.bottles || []).forEach(b => {
+          const { id, ...rest } = b;
+          const ref = id ? db.collection('bottles').doc(id) : db.collection('bottles').doc();
+          batch.set(ref, rest, { merge: true });
+        });
+        if (data.alcohol) {
+          batch.set(db.collection('meta').doc('alcohol'), data.alcohol, { merge: true });
+        }
+        (data.others || []).forEach(o => {
+          const { id, ...rest } = o;
+          const ref = id ? db.collection('others').doc(id) : db.collection('others').doc();
+          batch.set(ref, rest, { merge: true });
+        });
+        (data.readyProducts || []).forEach(o => {
+          const { id, ...rest } = o;
+          const ref = id ? db.collection('readyProducts').doc(id) : db.collection('readyProducts').doc();
+          batch.set(ref, rest, { merge: true });
+        });
+        await batch.commit();
+        toast('تم استرجاع البيانات بنجاح');
+      } catch (err) {
+        toast('حصل خطأ أثناء الاسترجاع، حاول تاني');
+      }
+    }
+
+    /* ============ PRINT / PDF INVOICES ============ */
+    function invoicePrintCSS() {
+      return `
+    body{font-family:'Tajawal', Arial, sans-serif; padding:24px; color:#111; direction:rtl;}
+    h1{font-size:20px; margin:0 0 4px 0;}
+    h3{font-size:14px; margin:20px 0 6px 0;}
+    .meta{color:#555; font-size:13px; margin-bottom:18px;}
+    table{width:100%; border-collapse:collapse; font-size:12.5px; margin-bottom:6px;}
+    th,td{border:1px solid #ccc; padding:7px; text-align:center;}
+    th{background:#f2f2f2;}
+    .day-total{font-size:12.5px; font-weight:bold; text-align:left; margin-bottom:14px;}
+    .totals{margin-top:18px; font-size:15px; font-weight:bold; text-align:left; border-top:2px solid #333; padding-top:10px;}
+    hr{border:none; border-top:1px dashed #ccc; margin:10px 0;}
+  `;
+    }
+    function openPrintWindow(title, bodyHtml) {
+      const html = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>${title}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>${invoicePrintCSS()}</style></head><body>${bodyHtml}</body></html>`;
+      const win = window.open('', '_blank');
+      if (!win) { toast('افتح النوافذ المنبثقة (Pop-ups) من إعدادات المتصفح عشان تقدر تطبع'); return; }
+      win.document.write(html);
+      win.document.close();
+      win.onload = () => { win.focus(); win.print(); };
+    }
+    function printYearSalesPDF(yearParam) {
+      const year = yearParam || new Date().getFullYear().toString();
+      const sales = DB.sales.filter(s => s.date.startsWith(year)).slice().sort((a, b) => a.ts - b.ts);
+      if (sales.length === 0) { toast('لسه معملتش أي مبيعات السنة دي'); return; }
+      const byMonth = {};
+      sales.forEach(s => {
+        const ym = s.date.slice(0, 7);
+        if (!byMonth[ym]) byMonth[ym] = {};
+        const day = s.date;
+        if (!byMonth[ym][day]) byMonth[ym][day] = 0;
+        byMonth[ym][day] += getSalePrice(s);
+      });
+      const months = Object.keys(byMonth).sort();
+      let totalYearRevenue = 0;
+      const sections = months.map(ym => {
+        const days = Object.keys(byMonth[ym]).sort();
+        let monthRevenue = 0;
+        const dayEntries = days.map(day => {
+          const dayTotal = byMonth[ym][day];
+          monthRevenue += dayTotal;
+          const [y, m, d] = day.split('-');
+          return { dayLabel: arDayLabel(day), dateStr: `${d}/${m}/${y}`, total: dayTotal };
+        });
+        totalYearRevenue += monthRevenue;
+        const half = Math.ceil(dayEntries.length / 2);
+        const left = dayEntries.slice(0, half);
+        const right = dayEntries.slice(half);
+        const maxLen = Math.max(left.length, right.length);
+        let rows = '';
+        for (let i = 0; i < maxLen; i++) {
+          const l = left[i];
+          const r = right[i];
+          rows += `<tr>
+        <td>${l ? l.dayLabel : ''}</td><td>${l ? l.dateStr : ''}</td><td>${l ? fmt(l.total) + ' ج.م' : ''}</td>
+        <td></td>
+        <td>${r ? r.dayLabel : ''}</td><td>${r ? r.dateStr : ''}</td><td>${r ? fmt(r.total) + ' ج.م' : ''}</td>
+      </tr>`;
+        }
+        return `<h3>${arMonthLabel(ym)}</h3>
+      <table><thead><tr><th>اليوم</th><th>التاريخ</th><th>إجمالي اليوم</th><th></th><th>اليوم</th><th>التاريخ</th><th>إجمالي اليوم</th></tr></thead>
+      <tbody>${rows}</tbody></table>
+      <div style="font-weight:700; padding:8px 14px; background:rgba(255,255,255,0.05); border-radius:8px; margin:8px 0;">إجمالي ${arMonthLabel(ym)}: ${fmt(monthRevenue)} ج.م</div><hr>`;
+      }).join('');
+      const body = `
+    <h1><img src="data:image/jpeg;base64,${LOGO_B64}" style="width:40px;height:40px;vertical-align:middle;margin-inline-end:14px;border-radius:50%;">رشة برفان — فواتير سنة ${year}</h1>
+    <div class="meta">تاريخ الطباعة: ${new Date().toLocaleString('ar-EG', { numberingSystem: 'arab' })} — إجمالي العمليات: ${arInt(sales.length)}</div>
+    ${sections}
+    <div class="totals">إجمالي السنة: ${fmt(totalYearRevenue)} ج.م</div>
+  `;
+      openPrintWindow('فواتير سنة ' + year, body);
+    }
+
+
+    /* ============ PIN LOCK ============ */
+
+    function togglePw(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        btn.innerHTML = ic('eye-off') || '🙈';
+      } else {
+        inp.type = 'password';
+        btn.innerHTML = ic('eye') || '👁';
+      }
+    }
+
+    async function sha256Hex(text) {
+      const enc = new TextEncoder().encode(text);
+      const buf = await crypto.subtle.digest('SHA-256', enc);
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function checkPinLock() {
+      currentWorker = null;
+      const overlay = document.getElementById('pinLockOverlay');
+      overlay.style.display = 'flex';
+      document.getElementById('pinInput1').value = '';
+      document.getElementById('pinLockError').style.display = 'none';
+      applyIcons(overlay);
+    }
+
+    async function submitPinLock() {
+      const errBox = document.getElementById('pinLockError');
+      errBox.style.display = 'none';
+      const p1 = document.getElementById('pinInput1').value.trim();
+      if (!/^\d{4,6}$/.test(p1)) { errBox.textContent = 'الرمز لازم يكون أرقام بس من ٤ لـ ٦ خانات'; errBox.style.display = 'block'; return; }
+      if (DB.workers.length === 0) { errBox.textContent = 'مفيش عمال مسجلين — كلم الأدمن يضيف عامل'; errBox.style.display = 'block'; return; }
+      const hash = await sha256Hex(p1);
+      const match = DB.workers.find(w => w.pinHash === hash);
+      if (!match) { errBox.textContent = 'الرمز غلط، حاول تاني'; errBox.style.display = 'block'; document.getElementById('pinInput1').value = ''; document.getElementById('pinInput1').focus(); return; }
+      const localDeviceId = getDeviceId();
+      if (match.deviceId && match.deviceId !== localDeviceId) {
+        errBox.textContent = 'الحساب ده مسجل على جهاز تاني — كلم على الأدمن يلغي الجهاز القديم'; errBox.style.display = 'block'; return;
+      }
+      if (!match.deviceId) {
+        try { await db.collection('workers').doc(match.id).update({ deviceId: localDeviceId }); } catch (e) { }
+      }
+      currentWorker = { id: match.id, name: match.workerName || match.name };
+      saveSession();
+      document.getElementById('pinLockOverlay').style.display = 'none';
+      updateGreeting();
+      loadWorkerPrefs(match.id).then(() => {
+        const savedFont = parseInt(localStorage.getItem(FONT_SIZE_KEY));
+        applyFontSize(isNaN(savedFont) ? 2 : savedFont);
+        const savedAccent = parseInt(localStorage.getItem(ACCENT_KEY));
+        applyThemeColors(isNaN(savedAccent) ? 0 : savedAccent);
+        const savedTheme = localStorage.getItem(THEME_KEY);
+        if (savedTheme) setTheme(savedTheme);
+      });
+      attachSalesListener();
+      renderCurrentScreen();
+    }
+
+    async function tryAutoPinUnlock() {
+      const p1 = document.getElementById('pinInput1').value.trim();
+      if (!/^\d{4,6}$/.test(p1)) return;
+      if (DB.workers.length === 0) return;
+      const hash = await sha256Hex(p1);
+      const match = DB.workers.find(w => w.pinHash === hash);
+      if (!match) return;
+      const localDeviceId = getDeviceId();
+      if (match.deviceId && match.deviceId !== localDeviceId) return;
+      if (!match.deviceId) {
+        try { await db.collection('workers').doc(match.id).update({ deviceId: localDeviceId }); } catch (e) { }
+      }
+      currentWorker = { id: match.id, name: match.workerName || match.name };
+      saveSession();
+      document.getElementById('pinLockError').style.display = 'none';
+      document.getElementById('pinLockOverlay').style.display = 'none';
+      updateGreeting();
+      loadWorkerPrefs(match.id).then(() => {
+        const savedFont = parseInt(localStorage.getItem(FONT_SIZE_KEY));
+        applyFontSize(isNaN(savedFont) ? 2 : savedFont);
+        const savedAccent = parseInt(localStorage.getItem(ACCENT_KEY));
+        applyThemeColors(isNaN(savedAccent) ? 0 : savedAccent);
+        const savedTheme = localStorage.getItem(THEME_KEY);
+        if (savedTheme) setTheme(savedTheme);
+      });
+      attachSalesListener();
+      renderCurrentScreen();
+    }
+
+    async function workerSignOut() {
+      if (currentWorker && currentWorker.id) {
+        try { await db.collection('workers').doc(currentWorker.id).update({ deviceId: null }); } catch (e) { }
+      }
+      if (unsubOils) unsubOils(); if (unsubSales) unsubSales(); if (unsubBottles) unsubBottles();
+      if (unsubAlcohol) unsubAlcohol(); if (unsubOthers) unsubOthers(); if (unsubAgedOils) unsubAgedOils();
+      if (unsubReadyProducts) unsubReadyProducts(); if (unsubWorkers) unsubWorkers(); if (unsubWholesaleSales) unsubWholesaleSales();
+      currentWorker = null;
+      clearSession();
+      checkPinLock();
+    }
+
+    function updateGreeting() {
+      const el = document.getElementById('todayDateLbl');
+      if (currentWorker && currentWorker.name) {
+        const parent = el.parentElement;
+        parent.innerHTML = `أهلاً بيك  ${currentWorker.name} <small id="todayDateLbl"></small>`;
+      }
+    }
+
+
+
+    /* ============ FIREBASE INIT ============ */
+    function setConnStatus(state) {
+      const dot = document.getElementById('connDot');
+      const lbl = document.getElementById('connLbl');
+      dot.className = 'conn-dot ' + state;
+      lbl.textContent = state === 'online' ? 'متصل' : (state === 'offline' ? 'غير متصل' : 'جاري الاتصال');
+    }
+    window.addEventListener('online', () => setConnStatus('online'));
+    window.addEventListener('offline', () => setConnStatus('offline'));
+
+    function renderCurrentScreen() {
+      const active = document.querySelector('.screen.active');
+      if (!active) return;
+      const name = active.id.replace('screen-', '');
+      if (name === 'dashboard') renderDashboard();
+      if (name === 'newbottle') { renderTypeRow(); renderOilPickRows(); updateBottleSummary(); }
+    }
+
+    function attachListeners() {
+      unsubOils = db.collection('oils').onSnapshot(snap => {
+        DB.oils = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+        renderCurrentScreen();
+      }, err => { toast('فيه مشكلة في تحميل الزيوت، تأكد من إعدادات Rules'); });
+
+      unsubAgedOils = db.collection('agedOils').onSnapshot(snap => {
+        DB.agedOils = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.name || '').localeCompare(b.name || '', 'ar'));
+        renderCurrentScreen();
+      }, err => { toast('فيه مشكلة في تحميل مخزون التعتيق'); });
+
+      unsubBottles = db.collection('bottles').onSnapshot(snap => {
+        DB.bottles = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderCurrentScreen();
+      }, err => { toast('فيه مشكلة في تحميل المخزون الزجاجات'); });
+
+      unsubAlcohol = db.collection('meta').doc('alcohol').onSnapshot(doc => {
+        DB.alcohol = doc.exists ? doc.data() : null;
+        renderCurrentScreen();
+      }, err => { toast('فيه مشكلة في تحميل مخزون الكحول'); });
+
+      unsubOthers = db.collection('others').onSnapshot(snap => {
+        DB.others = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+        renderCurrentScreen();
+      }, err => { toast('فيه مشكلة في تحميل المنتجات الأخرى، تأكد من إعدادات Rules'); });
+
+      unsubReadyProducts = db.collection('readyProducts').onSnapshot(snap => {
+        DB.readyProducts = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+        renderCurrentScreen();
+      }, err => { toast('فيه مشكلة في تحميل المنتجات الجاهزة، تأكد من إعدادات Rules'); });
+
+      unsubWorkers = db.collection('workers').onSnapshot(snap => {
+        DB.workers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      }, err => { });
+    }
+
+    function attachSalesListener() {
+      if (unsubSales) unsubSales();
+      if (unsubWholesaleSales) unsubWholesaleSales();
+      if (!currentWorker || !currentWorker.id) return;
+      const workerId = currentWorker.id;
+      unsubSales = db.collection('sales').where('workerId', '==', workerId).onSnapshot(snap => {
+        DB.sales = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(s => !s.deletedAt && !s.workerDeleted);
+        DB.sales = DB.sales.concat(DB.wholesaleSales || []);
+        DB.sales.sort((a, b) => a.ts - b.ts);
+        renderCurrentScreen();
+      }, err => { toast('فيه مشكلة في تحميل المبيعات، تأكد من إعدادات Rules'); });
+      unsubWholesaleSales = db.collection('wholesaleSales').where('workerId', '==', workerId).onSnapshot(snap => {
+        DB.wholesaleSales = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        DB.sales = (DB.sales || []).filter(s => !s.isWholesale);
+        DB.sales = DB.sales.concat(DB.wholesaleSales);
+        DB.sales.sort((a, b) => a.ts - b.ts);
+        renderCurrentScreen();
+      }, err => { toast('فيه مشكلة في تحميل مبيعات الجملة'); });
+    }
+
+    /* ============ DEVICE ID ============ */
+    const DEVICE_ID_KEY = 'rashet_barfan_worker_device_id';
+    function getDeviceId() {
+      let id = localStorage.getItem(DEVICE_ID_KEY);
+      if (!id) {
+        id = 'wrk_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
+        localStorage.setItem(DEVICE_ID_KEY, id);
+      }
+      return id;
+    }
+
+    /* ============ SESSION PERSISTENCE (skip PIN on reload in APK only) ============ */
+    const SESSION_KEY = 'rashet_worker_session';
+    function isStandaloneMode() {
+      return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    }
+    function saveSession() {
+      if (!isStandaloneMode()) return;
+      if (currentWorker && currentWorker.id) {
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify({ id: currentWorker.id, name: currentWorker.name }));
+      }
+    }
+    function loadSession() {
+      if (!isStandaloneMode()) return null;
+      try {
+        const data = JSON.parse(sessionStorage.getItem(SESSION_KEY));
+        if (data && data.id && data.name) return data;
+      } catch (e) { }
+      return null;
+    }
+    function clearSession() {
+      sessionStorage.removeItem(SESSION_KEY);
+    }
+
+    // في الـ APK: نميّز بين "خروج من التطبيق" و"reload"
+    // لو المستخدم عمل reload، beforeunload بيتفعّل الأول فبنعرف إنها reload
+    // فبنمسح الجلسة بس لو التطبيق راح للخلفية من غير reload
+    if (isStandaloneMode()) {
+      let _isReloading = false;
+      window.addEventListener('beforeunload', () => { _isReloading = true; });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && !_isReloading) {
+          clearSession();
+        }
+      });
+    }
+
+    /* ============ AUTO-LOGIN (silent) ============ */
+    function hideLoadingOverlay() {
+      document.getElementById('loadingOverlay').style.display = 'none';
+    }
+
+    async function initFirebase(cfg) {
+      try {
+        setConnStatus('connecting');
+        if (!firebase.apps.length) firebase.initializeApp(cfg);
+        db = firebase.firestore();
+        try { await db.enablePersistence({ synchronizeTabs: true }); } catch (e) { /* fine */ }
+        setConnStatus('online');
+        await firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+        await firebase.auth().signInWithEmailAndPassword(SHARED_WORKER_EMAIL, SHARED_WORKER_PASSWORD);
+        hideLoadingOverlay();
+        goScreen('dashboard');
+        attachListeners();
+
+        // لو فيه جلسة محفوظة (reload جوه الـ APK)، نتخطى شاشة PIN
+        const savedSession = loadSession();
+        if (savedSession) {
+          currentWorker = savedSession;
+          updateGreeting();
+          loadWorkerPrefs(savedSession.id).then(() => {
+            const savedFont = parseInt(localStorage.getItem(FONT_SIZE_KEY));
+            applyFontSize(isNaN(savedFont) ? 2 : savedFont);
+            const savedAccent = parseInt(localStorage.getItem(ACCENT_KEY));
+            applyThemeColors(isNaN(savedAccent) ? 0 : savedAccent);
+            const savedTheme = localStorage.getItem(THEME_KEY);
+            if (savedTheme) setTheme(savedTheme);
+          });
+          attachSalesListener();
+          renderCurrentScreen();
+        } else {
+          checkPinLock();
+        }
+      } catch (err) {
+        setConnStatus('offline');
+        document.getElementById('pinLockError').textContent = 'فشل الاتصال — تأكد من إعدادات Firebase والإنترنت';
+        document.getElementById('pinLockError').style.display = 'block';
+      }
+    }
+
+    /* ============ INIT ============ */
+    applyThemeIcon();
+    renderSizeGrid();
+    applyIcons();
+    document.getElementById('pinInput1').addEventListener('keydown', e => { if (e.key === 'Enter') submitPinLock(); });
+    (function boot() {
+      initFirebase(FIREBASE_CONFIG);
+    })();
+
+    /* ============ EXIT CONFIRMATION ============ */
+    history.pushState({ screen: currentScreen }, '', '#' + currentScreen);
+    window.addEventListener('popstate', function (e) {
+      const exitModal = document.getElementById('modalExit');
+      if (exitModal.classList.contains('show')) {
+        return;
+      }
+      if (currentScreen !== 'dashboard') {
+        _isPopState = true;
+        goBack();
+        _isPopState = false;
+      } else {
+        exitModal.classList.add('show');
+        applyIcons();
+      }
+    });
+    document.getElementById('exitConfirmBtn').addEventListener('click', function () {
+      window.onbeforeunload = null;
+      window.location.href = 'about:blank';
+    });
+  </script>
+
+  <!-- PWA: Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => { });
+      });
+      navigator.serviceWorker.addEventListener('message', e => {
+        if (e.data && e.data.type === 'SW_ACTIVATED') {
+          // في وضع APK، الكاش اتحدث ومحتاجين نحدث البيانات من غير reload
+          if (typeof renderDashboard === 'function') renderDashboard();
+        }
+      });
+    }
+
+    /* PWA: Install prompt banner */
+    (function () {
+      const DISMISS_KEY = 'rashet_worker_install_dismissed';
+      let deferredPrompt = null;
+      const banner = document.getElementById('installBanner');
+      const btn = document.getElementById('installBannerBtn');
+      const sub = document.getElementById('installBannerSub');
+
+      function isStandalone() {
+        return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      }
+      function isIOS() {
+        return /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+      }
+      function showBanner() {
+        if (!banner || isStandalone() || localStorage.getItem(DISMISS_KEY)) return;
+        banner.classList.add('show');
+        if (typeof applyIcons === 'function') applyIcons(banner);
+      }
+      window.dismissInstallBanner = function () {
+        banner.classList.remove('show');
+        localStorage.setItem(DISMISS_KEY, '1');
+      };
+      window.handleInstallClick = function () {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.finally(function () {
+            deferredPrompt = null;
+            banner.classList.remove('show');
+          });
+        } else if (isIOS()) {
+          sub.textContent = 'اضغط على زر المشاركة أسفل الشاشة ثم "إضافة إلى الشاشة الرئيسية"';
+          btn.style.display = 'none';
+        }
+      };
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferredPrompt = e;
+        showBanner();
+      });
+      window.addEventListener('appinstalled', function () {
+        banner.classList.remove('show');
+        localStorage.setItem(DISMISS_KEY, '1');
+      });
+      window.addEventListener('load', function () {
+        if (isIOS() && !isStandalone() && !localStorage.getItem(DISMISS_KEY)) {
+          sub.textContent = 'اضغط على زر المشاركة أسفل الشاشة ثم "إضافة إلى الشاشة الرئيسية"';
+          btn.style.display = 'none';
+          setTimeout(showBanner, 1500);
+        }
+      });
+    })();
+  </script>
+</body>
+
+</html>
